@@ -63,6 +63,7 @@ TYPE    Comfortaa (oblé geometrické tvary jako písmo v logu) + Figtree na tex
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{overscroll-behavior-y:none}
 body{margin:0;background:var(--c-paper);color:var(--c-ink);font:400 var(--fs-body)/1.55 var(--f-text);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -181,7 +182,6 @@ h1{margin:0;font:700 var(--fs-display)/1.08 var(--f-display);letter-spacing:-.02
 
 /* úvodní animace: linka z loga rozdělí obrazovku, logo se zastaví na lince a odjede do hlavičky */
 .intro{display:none}
-html.intro-on body{overflow:hidden}
 html.intro-on .brand img{opacity:0}
 html.intro-on .intro{display:block;position:fixed;inset:0;z-index:50;background:var(--c-paper)}
 html.intro-on .intro.out{background:transparent}
@@ -206,6 +206,18 @@ html.intro-on .intro.out{background:transparent}
 .intro.out .intro-top{transform:translateY(-100%);transition:transform 650ms cubic-bezier(.7,0,.2,1)}
 .intro.out .intro-bottom{animation:none;transform:translateY(100%);transition:transform 650ms cubic-bezier(.7,0,.2,1)}
 .intro.out .intro-line,.intro.out .intro-skip{opacity:0;transition:opacity 200ms}
+/* návrat: úvod se zavře jako opona a logo přiletí z hlavičky (obrácený odjezd) */
+html.intro-on .intro.back{background:transparent}
+.intro.back .intro-top{animation:fromTop 700ms cubic-bezier(.7,0,.2,1) both}
+.intro.back .intro-bottom{animation:fromBottom 700ms cubic-bezier(.7,0,.2,1) both}
+.intro.back .intro-line{animation:show 250ms ease-out 450ms both}
+.intro.back .intro-ring{display:none}
+.intro.back .intro-logo>img{animation:none}
+.intro.back .intro-wheel{animation:spin 900ms cubic-bezier(.3,0,.2,1) 600ms both}
+.intro.back .intro-skip{animation-delay:1100ms}
+.intro.back .intro-skip svg{animation-delay:1700ms}
+@keyframes fromTop{from{transform:translateY(-100%)}}
+@keyframes fromBottom{from{transform:translateY(100%)}}
 @keyframes draw{from{transform:scaleX(0)}}
 @keyframes fill{from{transform:scaleY(0)}}
 @keyframes show{from{opacity:0}}
@@ -615,81 +627,124 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let playing = false;
 
-  function playIntro(){
+  /* plynule nahoru, pak teprve úvod */
+  function toTop(then){
+    if (window.scrollY <= 1) { then(); return; }
+    window.scrollTo({top:0, behavior:'smooth'});
+    const t0 = performance.now();
+    (function wait(){
+      if (window.scrollY <= 1) then();
+      else if (performance.now() - t0 > 2500) { window.scrollTo({top:0, behavior:'instant'}); then(); }
+      else requestAnimationFrame(wait);
+    })();
+  }
+
+  function playIntro(replay){
     if (playing || calm.matches) return;
     playing = true;
     const toggle = document.querySelector('.nav-toggle');
     if (toggle.getAttribute('aria-expanded') === 'true') toggle.click();
-    window.scrollTo({top:0, behavior:'instant'});
+    toTop(() => start(replay));
+  }
+
+  function start(replay){
     const intro = tpl.cloneNode(true);
+    if (replay) intro.classList.add('back');
+    const logo = intro.querySelector('.intro-logo');
+    const brand = document.querySelector('.brand img');
     document.body.prepend(intro);
     root.classList.add('intro-on');
-    const logo = intro.querySelector('.intro-logo');
-    const video = intro.querySelector('.intro-video');
-    video.src = video.dataset.src;
-    let done = false, timers = [];
-    const off = () => { window.removeEventListener('wheel', skip); window.removeEventListener('touchmove', skip); window.removeEventListener('keydown', onKey); };
-    const finish = () => {
-      if (done) return; done = true;
-      timers.forEach(clearTimeout); off();
-      const target = document.querySelector('.brand img').getBoundingClientRect();
+    if (replay) {
+      /* logo přiletí z hlavičky doprostřed */
+      const target = brand.getBoundingClientRect();
       const from = logo.getBoundingClientRect();
       const dx = (target.left + target.width/2) - (from.left + from.width/2);
       const dy = (target.top + target.height/2) - (from.top + from.height/2);
+      logo.animate([{transform:`translate(${dx}px,${dy}px) scale(${target.width/from.width})`},{transform:'none'}],{duration:700,easing:'cubic-bezier(.7,0,.2,1)'});
+    }
+    const video = intro.querySelector('.intro-video');
+    video.src = video.dataset.src;
+    let done = false, timers = [], touchStart = null;
+    const started = performance.now();
+    const off = () => {
+      window.removeEventListener('wheel', onWheel); window.removeEventListener('keydown', onKey);
+      window.removeEventListener('touchstart', onTouchStart); window.removeEventListener('touchmove', onTouchMove);
+    };
+    const finish = () => {
+      if (done) return; done = true;
+      timers.forEach(clearTimeout); off();
+      const target = brand.getBoundingClientRect();
+      const from = logo.getBoundingClientRect();
+      const dx = (target.left + target.width/2) - (from.left + from.width/2);
+      const dy = (target.top + target.height/2) - (from.top + from.height/2);
+      logo.getAnimations().forEach(a => a.finish());
       logo.style.animation = 'none';
       logo.querySelector('.intro-wheel').style.animation = 'none';
       logo.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${target.width/from.width})`}],{duration:650,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
+      intro.classList.remove('back');
       intro.classList.add('out');
       setTimeout(() => {
         root.classList.remove('intro-on');
         intro.remove();
         playing = false;
+        topSince = performance.now();
         try { sessionStorage.setItem('kolo-intro','1'); } catch(e) {}
       }, 680);
     };
-    /* krátká pauza, aby úvod hned nezrušil dobíhající scroll */
-    const started = performance.now();
-    /* úvod drží, dokud člověk nezačne scrollovat */
-    function skip(){ if (performance.now() - started > 700) finish(); }
+    /* úvod drží, dokud člověk nezačne scrollovat dolů.
+       Pohyb nahoru (třeba doběh scrollu, kterým se sem dostal) ho nezavře. */
+    const ready = () => performance.now() - started > (replay ? 900 : 700);
+    function onWheel(e){ if (e.deltaY > 4 && ready()) finish(); }
+    function onTouchStart(e){ touchStart = e.touches[0].clientY; }
+    function onTouchMove(e){ if (touchStart !== null && touchStart - e.touches[0].clientY > 30 && ready()) finish(); }
     function onKey(e){ if (['ArrowDown','PageDown',' ','Enter','Escape','End'].includes(e.key)) { if (e.key === ' ') e.preventDefault(); finish(); } }
     timers.push(setTimeout(() => {
       const p = video.play();
       const show = () => video.classList.add('on');
       if (p && p.then) p.then(show).catch(() => {}); else show();
-    }, 2400));
+    }, replay ? 1300 : 2400));
     intro.querySelector('.intro-skip').addEventListener('click', finish);
-    window.addEventListener('wheel', skip, {passive:true});
-    window.addEventListener('touchmove', skip, {passive:true});
+    window.addEventListener('wheel', onWheel, {passive:true});
+    window.addEventListener('touchstart', onTouchStart, {passive:true});
+    window.addEventListener('touchmove', onTouchMove, {passive:true});
     window.addEventListener('keydown', onKey);
   }
 
-  if (root.classList.contains('intro-on')) playIntro();
+  /* během úvodu stránka stojí; bez overflow:hidden, aby neproblikl pruh po posuvníku */
+  const hold = e => { if (root.classList.contains('intro-on') && e.cancelable) e.preventDefault(); };
+  window.addEventListener('wheel', hold, {passive:false});
+  window.addEventListener('touchmove', hold, {passive:false});
+  window.addEventListener('keydown', e => { if (root.classList.contains('intro-on') && ['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].includes(e.key)) e.preventDefault(); });
 
-  /* logo v hlavičce: zpátky na začátek a znovu úvod */
+  let topSince = window.scrollY <= 0 ? performance.now() : 0;
+  if (root.classList.contains('intro-on')) { playing = true; start(false); }
+
+  /* logo v hlavičce: plynule zpátky na začátek a znovu úvod */
   document.querySelector('.brand').addEventListener('click', e => {
     e.preventDefault();
     if (calm.matches) { window.scrollTo({top:0}); return; }
-    playIntro();
+    playIntro(true);
   });
 
   /* když je člověk úplně nahoře a táhne dál nahoru, úvod se zahraje znovu.
      Jen záměrně: až po chvilce na vrcholu, ne doběhem setrvačného scrollu. */
-  let topSince = window.scrollY <= 0 ? performance.now() : 0;
   window.addEventListener('scroll', () => {
     if (window.scrollY <= 0) { if (!topSince) topSince = performance.now(); }
     else topSince = 0;
   }, {passive:true});
-  const atTopLongEnough = () => topSince && performance.now() - topSince > 600;
-  let pull = 0;
+  const atTopLongEnough = () => topSince && performance.now() - topSince > 500;
+  let pull = 0, pullT = 0;
   window.addEventListener('wheel', e => {
     if (playing || e.deltaY >= 0 || !atTopLongEnough()) { pull = 0; return; }
+    if (performance.now() - pullT > 400) pull = 0;
+    pullT = performance.now();
     pull += -e.deltaY;
-    if (pull > 240) { pull = 0; playIntro(); }
+    if (pull > 200) { pull = 0; playIntro(true); }
   }, {passive:true});
   let touchY = null;
   window.addEventListener('touchstart', e => { touchY = atTopLongEnough() ? e.touches[0].clientY : null; }, {passive:true});
   window.addEventListener('touchmove', e => {
-    if (touchY !== null && !playing && e.touches[0].clientY - touchY > 140) { touchY = null; playIntro(); }
+    if (touchY !== null && !playing && e.touches[0].clientY - touchY > 120) { touchY = null; playIntro(true); }
   }, {passive:true});
 
   /* plovoucí navigace */
@@ -720,7 +775,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
   mini.querySelector('.mini-logo').addEventListener('click', e => {
     e.preventDefault();
     if (calm.matches) { window.scrollTo({top:0}); return; }
-    playIntro();
+    playIntro(true);
   });
   /* zvýraznit sekci, ve které člověk právě je */
   const links = [...miniList.querySelectorAll('a')];
