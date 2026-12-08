@@ -194,8 +194,9 @@ html.intro-on .intro.out{background:transparent}
 .intro-ring{animation:show 250ms ease-in 1850ms reverse forwards;position:absolute;inset:0;width:100%;height:100%;overflow:visible;mix-blend-mode:difference;pointer-events:none}
 .intro-ring circle{stroke-dasharray:100;stroke-dashoffset:100;opacity:0;animation:trace 600ms cubic-bezier(.6,0,.2,1) 950ms both}
 /* pára: očištěné video z Jakubova návrhu, ořízlé na kruh loga */
-.intro-video{position:absolute;inset:0;width:100%;height:100%;clip-path:circle(48.6% at 50% 50%);object-fit:cover;opacity:0;transform:translateY(-.3%) scale(1.016,1);transition:opacity 450ms ease-in-out}
-.intro-video.on{opacity:1}
+.intro-steam{position:absolute;inset:0;opacity:0;transition:opacity 450ms ease-in-out}
+.intro-steam.on{opacity:1}
+.intro-video{position:absolute;inset:0;width:100%;height:100%;clip-path:circle(48.6% at 50% 50%);object-fit:cover;transform:translateY(-.3%) scale(1.016,1)}
 .intro-logo>img{position:relative;width:100%;height:100%}
 .intro-wheel{position:absolute;left:66.44%;top:23.73%;width:23.66%;height:23.66%;border-radius:50%;overflow:hidden;animation:show 400ms ease-out 1450ms both,spin 900ms cubic-bezier(.3,0,.2,1) 1500ms both}
 .intro-wheel img{position:absolute;max-width:none;width:422.65%;height:422.65%;left:-280.81%;top:-100.3%}
@@ -358,7 +359,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
     <svg class="intro-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="none" stroke="#FFFFFF" stroke-width="2" pathLength="100" transform="rotate(-90 50 50)"/></svg>
     <img src="img/logo-720.webp" width="720" height="720" alt="">
     <div class="intro-wheel"><img src="img/logo-720.webp" alt=""></div>
-    <video class="intro-video" data-src="img/logo-steam.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="intro-steam" aria-hidden="true"><video class="intro-video" data-src="img/logo-steam.mp4" muted loop playsinline preload="auto"></video><video class="intro-video" data-src="img/logo-steam.mp4" muted loop playsinline preload="auto"></video></div>
   </div>
   <button class="intro-skip" type="button">Pokračovat dolů <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 </div>
@@ -662,8 +663,28 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
       const dy = (target.top + target.height/2) - (from.top + from.height/2);
       logo.animate([{transform:`translate(${dx}px,${dy}px) scale(${target.width/from.width})`},{transform:'none'}],{duration:700,easing:'cubic-bezier(.7,0,.2,1)'});
     }
-    const video = intro.querySelector('.intro-video');
-    video.src = video.dataset.src;
+    /* pára: dvě vrstvy téhož videa, posunuté o půl délky a puštěné jinou rychlostí.
+       Každá se v místě svého opakování úplně ztratí a druhá ji zakryje,
+       a protože běží různě rychle, jejich souhra se nikdy neopakuje stejně. */
+    const steam = intro.querySelector('.intro-steam');
+    const vids = [...steam.querySelectorAll('video')];
+    vids.forEach(v => { v.src = v.dataset.src; });
+    vids[1].playbackRate = 0.83;
+    let raf = 0;
+    const mixSteam = () => {
+      const w = vids.map(v => v.duration ? Math.sin(Math.PI * v.currentTime / v.duration) ** 2 : 0);
+      /* spodní vrstva drží, horní se prolíná podle své fáze; ve švu spodní vrstvy je horní plně vidět */
+      const top = w[0] + w[1] > 0 ? w[1] / (w[0] + w[1]) : 1;
+      vids[0].style.opacity = 1;
+      /* posun mezi vrstvami se houpe mezi 30 a 70 % délky, takže se jejich švy nikdy nepotkají */
+      if (vids[0].duration && vids[1].duration) {
+        const d = ((vids[1].currentTime / vids[1].duration - vids[0].currentTime / vids[0].duration) % 1 + 1) % 1;
+        if (d < .3) vids[1].playbackRate = 1.17;
+        else if (d > .7) vids[1].playbackRate = 0.83;
+      }
+      vids[1].style.opacity = top.toFixed(3);
+      raf = requestAnimationFrame(mixSteam);
+    };
     let done = false, timers = [], touchStart = null;
     const started = performance.now();
     const off = () => {
@@ -684,6 +705,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
       intro.classList.remove('back');
       intro.classList.add('out');
       setTimeout(() => {
+        cancelAnimationFrame(raf);
         root.classList.remove('intro-on');
         intro.remove();
         playing = false;
@@ -698,9 +720,11 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
     function onTouchMove(e){ if (touchStart !== null && touchStart - e.touches[0].clientY > 30 && ready()) finish(); }
     function onKey(e){ if (['ArrowDown','PageDown',' ','Enter','Escape','End'].includes(e.key)) { if (e.key === ' ') e.preventDefault(); finish(); } }
     timers.push(setTimeout(() => {
-      const p = video.play();
-      const show = () => video.classList.add('on');
-      if (p && p.then) p.then(show).catch(() => {}); else show();
+      vids[1].addEventListener('loadedmetadata', () => { vids[1].currentTime = vids[1].duration / 2; }, {once:true});
+      if (vids[1].readyState >= 1) vids[1].currentTime = vids[1].duration / 2;
+      const ps = vids.map(v => v.play());
+      const show = () => { steam.classList.add('on'); mixSteam(); };
+      Promise.all(ps.map(p => p && p.then ? p : Promise.resolve())).then(show).catch(() => {});
     }, replay ? 1300 : 2400));
     intro.querySelector('.intro-skip').addEventListener('click', finish);
     window.addEventListener('wheel', onWheel, {passive:true});
