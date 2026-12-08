@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="img/logo-180.png">
 <link rel="preload" href="fonts/comfortaa-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero-1024.webp" imagesrcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1600.webp 1600w" imagesizes="(min-width: 1320px) 1240px, 100vw">
-<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("kolo-intro"))document.documentElement.classList.add("intro-on")}catch(e){}</script>
+<script>try{if("scrollRestoration"in history)history.scrollRestoration="manual";if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");if(location.hash)history.replaceState(null,"",location.pathname+location.search)}}catch(e){}</script>
 <style>
 /*
 VOICE   majitel, který stojí za okénkem: krátce, věcně, přátelsky
@@ -688,7 +688,6 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
         intro.remove();
         playing = false;
         topSince = performance.now();
-        try { sessionStorage.setItem('kolo-intro','1'); } catch(e) {}
       }, 680);
     };
     /* úvod drží, dokud člověk nezačne scrollovat dolů.
@@ -717,7 +716,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
   window.addEventListener('keydown', e => { if (root.classList.contains('intro-on') && ['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].includes(e.key)) e.preventDefault(); });
 
   let topSince = window.scrollY <= 0 ? performance.now() : 0;
-  if (root.classList.contains('intro-on')) { playing = true; start(false); }
+  if (root.classList.contains('intro-on')) { window.scrollTo({top:0, behavior:'instant'}); playing = true; start(false); }
 
   /* logo v hlavičce: plynule zpátky na začátek a znovu úvod */
   document.querySelector('.brand').addEventListener('click', e => {
