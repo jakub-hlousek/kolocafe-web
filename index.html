@@ -205,8 +205,11 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
 /* 1 výhled */
 .view{display:grid;gap:var(--s-6)}
 .view .sketch{max-width:980px;margin-inline:auto;width:100%}
+/* kresby přetékají k okraji obrazovky, ať nepůsobí jako obrázky v rámečku */
+.view,.window{--bleed:max(var(--gutter),(100vw - var(--max))/2)}
 @media (min-width:900px){
   .view{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:end;column-gap:var(--s-7)}
+  .view .sketch{max-width:none;margin-right:calc(-1 * var(--bleed) + var(--s-4))}
   .view .text{padding-bottom:var(--s-8)}
 }
 
@@ -214,6 +217,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
 .window{display:grid;gap:var(--s-6)}
 @media (min-width:900px){
   .window{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;column-gap:var(--s-8)}
+  .window .sketch{margin-left:calc(-1 * var(--bleed) + var(--s-4))}
 }
 
 /* 3 uvnitř: horizont z loga se vrací, fotka sedí na lince */
@@ -384,7 +388,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
         <p>Sedíte na palubě nad Labskou cyklostezkou a na kopci přes řeku vidíte zámeček Větruši. Ve dne i večer, kdy se rozsvítí.</p>
       </div>
       <figure class="sketch">
-        <img src="img/kresba-vetruse-1200.webp" srcset="img/kresba-vetruse-700.webp 700w, img/kresba-vetruse-1200.webp 1200w" sizes="(min-width: 900px) 66vw, 100vw" width="1200" height="1077" loading="lazy" decoding="async" alt="Kresba perem: zámeček Větruše s věží na skalním ostrohu nad Ústím.">
+        <img src="img/kresba-vetruse-1200.webp" srcset="img/kresba-vetruse-700.webp 700w, img/kresba-vetruse-1200.webp 1200w" sizes="(min-width: 900px) 66vw, 100vw" width="1200" height="1004" loading="lazy" decoding="async" alt="Kresba perem: zámeček Větruše s věží na skalním ostrohu nad Ústím.">
       </figure>
     </div>
   </section>
@@ -392,7 +396,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
   <section class="band" aria-labelledby="window-title">
     <div class="wrap window">
       <figure class="sketch">
-        <img src="img/kresba-okenko-1200.webp" srcset="img/kresba-okenko-700.webp 700w, img/kresba-okenko-1200.webp 1200w" sizes="(min-width: 900px) 58vw, 100vw" width="1200" height="1096" loading="lazy" decoding="async" alt="Kresba perem: dřevěná paluba s velkým stromem uprostřed, vpravo kontejner s výdejním okénkem a tabulí.">
+        <img src="img/kresba-okenko-1200.webp" srcset="img/kresba-okenko-700.webp 700w, img/kresba-okenko-1200.webp 1200w" sizes="(min-width: 900px) 58vw, 100vw" width="1200" height="967" loading="lazy" decoding="async" alt="Kresba perem: dřevěná paluba s velkým stromem uprostřed, vpravo kontejner s výdejním okénkem a tabulí.">
       </figure>
       <div class="text">
         <h2 id="window-title">V létě okénko pod stromem.</h2>
@@ -422,7 +426,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
   <section class="band dark program" id="program" aria-labelledby="program-title">
     <div class="wrap">
       <figure class="sketch">
-        <img src="img/kresba-paluba-1200.webp" srcset="img/kresba-paluba-700.webp 700w, img/kresba-paluba-1200.webp 1200w" sizes="(min-width: 900px) 860px, 100vw" width="1200" height="1142" loading="lazy" decoding="async" alt="Kresba perem: večerní paluba se světýlky nataženými nad stoly, lidé u stolů, strom a výhled na řeku a kopce.">
+        <img src="img/kresba-paluba-1200.webp" srcset="img/kresba-paluba-700.webp 700w, img/kresba-paluba-1200.webp 1200w" sizes="(min-width: 900px) 860px, 100vw" width="1200" height="1048" loading="lazy" decoding="async" alt="Kresba perem: večerní paluba se světýlky nataženými nad stoly, lidé u stolů, strom a výhled na řeku a kopce.">
       </figure>
       <div class="program-head">
         <h2 id="program-title">Večery u nás.</h2>
