@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOLO café | Kavárna u cyklostezky, Ústí nad Labem, Střekov</title>
+<meta name="claude:search" content="Návrh celého webu kavárny KOLO café u cyklostezky, jedna dlouhá stránka. Úvod s fotkou kontejneru, pak kresby perem (Větruše, okénko pod stromem, večerní paluba), interiér, program akcí, nabídka, otevírací doba a kontakt. Černobílý styl podle kulatého loga, úvodní animace s logem, živý ukazatel otevřeno nebo zavřeno.">
+<meta name="description" content="Kavárna u cyklostezky na Střekově s výhledem na Větruši. Letní okénko a paluba, celoročně útulný sál, koncerty a akce.">
+<link rel="canonical" href="[https://www.kolocafe.cz/]">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="KOLO café">
+<meta property="og:title" content="KOLO café | Kafe s výhledem na Větruši">
+<meta property="og:description" content="Kavárna u cyklostezky na Střekově. Letní okénko, útulný sál, koncerty a akce.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Modrý kontejner KOLO café s výdejním okénkem na dřevěné palubě">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="img/logo-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/logo-180.png">
+<link rel="preload" href="fonts/comfortaa-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero-1024.webp" imagesrcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1600.webp 1600w" imagesizes="(min-width: 1320px) 1240px, 100vw">
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("kolo-intro"))document.documentElement.classList.add("intro-on")}catch(e){}</script>
+<style>
+/*
+VOICE   majitel, který stojí za okénkem: krátce, věcně, přátelsky
+IDEA    logo KOLO café: kruh rozdělený vodorovnou linkou, nahoře bílá, dole černá
+PICTURE skutečná fotka kontejneru, která sedí přesně na té lince
+COLOUR  jen černá #111111 a bílá z loga, odstíny šedé jako neutrály; barvu nesou fotky
+TYPE    Comfortaa (oblé geometrické tvary jako písmo v logu) + Figtree na text
+*/
+@font-face{font-family:"Comfortaa";font-weight:300 700;font-display:swap;src:url(fonts/comfortaa-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Comfortaa";font-weight:300 700;font-display:swap;src:url(fonts/comfortaa-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Figtree";font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Figtree";font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  color-scheme:light;
+  /* barvy: podle loga, schváleno */
+  --c-ink:#111111;
+  --c-paper:#FFFFFF;
+  --c-mist:#EDEDED;
+  --c-ink-soft:#4A4A4A;
+  --c-paper-soft:#C9C9C9;
+  --c-line-dark:#3A3A3A;
+  --c-off:#8C8C8C;
+  /* písmo */
+  --f-display:"Comfortaa","Varela Round",system-ui,sans-serif;
+  --f-text:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fs-display:clamp(1.875rem,1.2rem + 3.4vw,3.5rem);
+  --fs-lead:clamp(1.0625rem,1rem + .3vw,1.25rem);
+  --fs-body:1rem;
+  --fs-small:.875rem;
+  /* mezery: škála 4 px */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;
+  --gutter:clamp(16px,4vw,40px);
+  --max:1240px;
+  --r-pill:999px;
+  --t-fast:150ms;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--s-8)}
+body{margin:0;background:var(--c-paper);color:var(--c-ink);font:400 var(--fs-body)/1.55 var(--f-text);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.wrap{width:min(100% - 2*var(--gutter),var(--max));margin-inline:auto}
+.skip{position:absolute;left:var(--s-4);top:-100px;background:var(--c-ink);color:var(--c-paper);padding:var(--s-3) var(--s-4);border-radius:var(--r-pill);z-index:10}
+.skip:focus{top:var(--s-4)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* hlavička */
+.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);padding-block:var(--s-4)}
+.brand{display:flex;align-items:center;flex:none;border-radius:50%}
+.brand img{width:56px;height:56px}
+.nav{display:flex;align-items:center;gap:var(--s-2)}
+.nav-toggle{font:600 var(--fs-small)/1 var(--f-text);background:var(--c-paper);color:var(--c-ink);border:2px solid var(--c-ink);border-radius:var(--r-pill);padding:0 var(--s-4);min-height:44px;cursor:pointer;transition:background var(--t-fast) ease-out,color var(--t-fast) ease-out}
+.nav-toggle[aria-expanded=true]{background:var(--c-ink);color:var(--c-paper)}
+.nav-list{display:none;list-style:none;margin:0;padding:0}
+.nav-list.open{display:grid;position:absolute;left:0;right:0;top:88px;background:var(--c-paper);border-block:1px solid var(--c-ink);padding:var(--s-2) var(--gutter) var(--s-4);z-index:5}
+.nav-list a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:600;font-size:1.0625rem;border-bottom:1px solid var(--c-mist)}
+.nav-list a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (min-width:900px){
+  .nav-toggle{display:none}
+  .nav-list{display:flex;gap:var(--s-1)}
+  .nav-list a{min-height:44px;padding-inline:var(--s-3);border:0;font-size:var(--fs-body)}
+}
+
+/* úvod */
+.hero-copy{display:grid;gap:var(--s-5);padding-block:var(--s-5) var(--s-6)}
+.where{margin:0;font-weight:600;font-size:var(--fs-small);color:var(--c-ink-soft)}
+h1{margin:0;font:700 var(--fs-display)/1.08 var(--f-display);letter-spacing:-.025em;text-wrap:balance;max-width:16ch}
+.hero-side{display:grid;gap:var(--s-5)}
+.lead{margin:0;font-size:var(--fs-lead);line-height:1.5;max-width:44ch}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:52px;padding:0 var(--s-5);border-radius:var(--r-pill);border:2px solid var(--c-ink);font:600 1.0625rem/1 var(--f-text);text-decoration:none;transition:background var(--t-fast) ease-out,color var(--t-fast) ease-out}
+.btn-primary{background:var(--c-ink);color:var(--c-paper)}
+.btn-primary:hover{background:var(--c-paper);color:var(--c-ink)}
+.btn-ghost{background:transparent;color:var(--c-ink)}
+.btn-ghost:hover{background:var(--c-ink);color:var(--c-paper)}
+.btn svg{width:20px;height:20px;flex:none}
+@media (max-width:479px){.btn{flex:1 1 100%}}
+@media (min-width:900px){
+  .hero-copy{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;column-gap:var(--s-7);padding-block:var(--s-7) var(--s-7)}
+  .hero-copy .where{grid-column:1/-1}
+
+}
+
+/* horizont: fotka sedí na lince mezi bílou a černou jako v logu */
+.horizon{background:linear-gradient(to bottom,var(--c-paper) 0 50%,var(--c-ink) 50% 100%)}
+/* fotka se při scrollu roztáhne přes celou šířku: vstup do místa */
+.photo{--inset:max(var(--gutter),(100vw - var(--max))/2);margin:0;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--c-mist);clip-path:inset(0 var(--inset))}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:58% 62%}
+@media (min-width:768px){.photo{aspect-ratio:auto;height:clamp(360px,62vh,720px)}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .photo{animation:open-up linear both;animation-timeline:view();animation-range:cover 30% cover 60%}
+    @keyframes open-up{to{clip-path:inset(0 0)}}
+  }
+}
+
+/* pás pod fotkou */
+.base{background:var(--c-ink);color:var(--c-paper)}
+.facts{display:grid;margin-block:0;padding-block:var(--s-5) var(--s-7)}
+.fact{display:grid;gap:var(--s-1);padding-block:var(--s-4);border-top:1px solid var(--c-line-dark)}
+.fact:first-child{border-top:0}
+.fact dt{font-size:var(--fs-small);font-weight:600;color:var(--c-paper-soft)}
+.fact dd{margin:0;font-size:1.0625rem;font-weight:600}
+.fact a{text-underline-offset:4px}
+.fact a:hover{text-decoration-thickness:2px}
+.tab{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (min-width:768px){
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s-6)}
+  .fact{border-top:0;border-left:1px solid var(--c-line-dark);padding:0 0 0 var(--s-5)}
+  .fact:first-child{border-left:0;padding-left:0}
+}
+
+/* kolo jako ukazatel: točí se, když máme otevřeno */
+.status{display:flex;align-items:center;gap:var(--s-3)}
+.wheel{width:36px;height:36px;flex:none;color:var(--c-off)}
+.status[data-open=true] .wheel{color:var(--c-paper)}
+.status[data-open=true] .spokes{animation:roll 6s linear infinite;transform-origin:50% 50%}
+@keyframes roll{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  .status[data-open=true] .spokes{animation:none}
+  *{transition:none!important}
+}
+
+/* úvodní animace: linka z loga rozdělí obrazovku, logo se zastaví na lince a odjede do hlavičky */
+.intro{display:none}
+html.intro-on body{overflow:hidden}
+html.intro-on .brand img{opacity:0}
+html.intro-on .intro{display:block;position:fixed;inset:0;z-index:50;background:var(--c-paper)}
+html.intro-on .intro.out{background:transparent}
+.intro-top,.intro-bottom{position:absolute;left:0;right:0;height:50.5%}
+.intro-top{top:0;background:var(--c-paper)}
+.intro-bottom{bottom:0;background:var(--c-ink);transform-origin:50% 0;animation:fill 450ms cubic-bezier(.2,0,0,1) 550ms both}
+.intro-line{position:absolute;left:0;right:0;top:calc(50% - 2px);height:4px;background:var(--c-ink);transform-origin:0 50%;animation:draw 550ms cubic-bezier(.6,0,.2,1) 100ms both}
+.intro-logo{--size:min(64vmin,420px);position:absolute;left:50%;top:50%;width:var(--size);height:var(--size);margin:calc(var(--size) * -.4964) 0 0 calc(var(--size) / -2);}
+.intro-logo>img,.intro-wheel{animation:show 400ms ease-out 1450ms both}
+.intro-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;mix-blend-mode:difference;pointer-events:none}
+.intro-ring circle{stroke-dasharray:100;animation:trace 600ms cubic-bezier(.6,0,.2,1) 950ms both}
+/* pára: očištěné video z Jakubova návrhu, ořízlé na kruh loga */
+.intro-video{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:0;transition:opacity 300ms ease-out}
+.intro-video.on{opacity:1}
+.intro-logo>img{position:relative;width:100%;height:100%}
+.intro-wheel{position:absolute;left:66.23%;top:23.82%;width:23.2%;height:23.2%;border-radius:50%;overflow:hidden;animation:show 400ms ease-out 1450ms both,spin 900ms cubic-bezier(.3,0,.2,1) 1500ms both}
+.intro-wheel img{position:absolute;max-width:none;width:431.03%;height:431.03%;left:-285.47%;top:-102.67%}
+.intro-skip{position:absolute;right:var(--gutter);bottom:var(--s-5);min-height:44px;padding:0 var(--s-4);border-radius:var(--r-pill);border:2px solid var(--c-paper);background:var(--c-ink);color:var(--c-paper);font:600 var(--fs-small)/1 var(--f-text);cursor:pointer}
+.intro.out .intro-top{transform:translateY(-100%);transition:transform 650ms cubic-bezier(.7,0,.2,1)}
+.intro.out .intro-bottom{animation:none;transform:translateY(100%);transition:transform 650ms cubic-bezier(.7,0,.2,1)}
+.intro.out .intro-line,.intro.out .intro-skip{opacity:0;transition:opacity 200ms}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes fill{from{transform:scaleY(0)}}
+@keyframes show{from{opacity:0}}
+@keyframes trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes spin{from{transform:rotate(-360deg)}}
+
+/* společné pro sekce */
+.band{padding-block:clamp(64px,10vw,144px)}
+.dark{background:var(--c-ink);color:var(--c-paper)}
+.dark :focus-visible{outline-color:var(--c-paper)}
+h2{margin:0;font:700 clamp(1.75rem,1.2rem + 2.4vw,3rem)/1.1 var(--f-display);letter-spacing:-.02em;text-wrap:balance}
+h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
+.text{display:grid;gap:var(--s-4);max-width:46ch;align-content:start}
+.text p{margin:0;font-size:var(--fs-lead);line-height:1.55}
+.note{font-size:var(--fs-small);color:var(--c-ink-soft)}
+.dark .note{color:var(--c-paper-soft)}
+.link{font-weight:600;text-underline-offset:4px}
+.link:hover{text-decoration-thickness:2px}
+
+/* kresby perem: při scrollu se "dokreslí" zleva doprava */
+.sketch{margin:0}
+.sketch img{width:100%;height:auto}
+.dark .sketch img{filter:invert(1)}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .sketch img{animation:ink linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+    @keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  }
+}
+
+/* 1 výhled */
+.view{display:grid;gap:var(--s-6)}
+.view .sketch{max-width:980px;margin-inline:auto;width:100%}
+@media (min-width:900px){
+  .view{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:end;column-gap:var(--s-7)}
+  .view .text{padding-bottom:var(--s-8)}
+}
+
+/* 2 okénko */
+.window{display:grid;gap:var(--s-6)}
+@media (min-width:900px){
+  .window{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;column-gap:var(--s-8)}
+}
+
+/* 3 uvnitř: horizont z loga se vrací, fotka sedí na lince */
+.inside{--ov:clamp(120px,22vw,240px)}
+.inside-grid{display:grid;gap:var(--s-6);padding-top:clamp(64px,10vw,144px)}
+.inside-photo{position:relative;z-index:1;margin:0 0 calc(-1 * var(--ov));aspect-ratio:3/4;overflow:hidden;background:var(--c-mist);max-width:520px}
+.inside-photo img{width:100%;height:100%;object-fit:cover}
+.inside-copy{background:var(--c-ink);color:var(--c-paper);padding-block:calc(var(--ov) + var(--s-6)) clamp(64px,8vw,112px)}
+.inside-copy .text p{color:var(--c-paper)}
+@media (min-width:900px){
+  .inside-copy{padding-top:var(--s-7);min-height:calc(var(--ov) + var(--s-8))}
+  .inside-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:var(--s-8);align-items:end}
+  .inside-grid .inside-photo{grid-column:2;grid-row:1/3;justify-self:end;width:100%}
+  .inside-grid h2{grid-column:1;grid-row:1;align-self:end;padding-bottom:var(--s-7)}
+}
+
+/* 4 program */
+.program-head{display:grid;gap:var(--s-5);margin-bottom:var(--s-7)}
+.program .sketch{max-width:860px;margin:0 auto var(--s-7)}
+.events{list-style:none;margin:0;padding:0;border-top:1px solid var(--c-line-dark)}
+.event{display:grid;gap:var(--s-2);padding-block:var(--s-5);border-bottom:1px solid var(--c-line-dark)}
+.event time{font:700 1.125rem/1.2 var(--f-display);font-variant-numeric:tabular-nums}
+.event time span{display:block;font:400 var(--fs-small)/1.4 var(--f-text);color:var(--c-paper-soft);margin-top:var(--s-1)}
+.event p{margin:0;color:var(--c-paper-soft);max-width:52ch}
+.program-foot{margin-top:var(--s-6)}
+@media (min-width:768px){
+  .program-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;column-gap:var(--s-7)}
+  .event{grid-template-columns:12rem minmax(0,1fr);column-gap:var(--s-6)}
+  .event time{grid-row:1/3}
+}
+
+/* 5 nabídka: jako křídová tabule na kontejneru, jen černá na bílé */
+.menu-head{display:grid;gap:var(--s-4);margin-bottom:var(--s-7)}
+.menu{display:grid;gap:var(--s-7)}
+.menu-group{display:grid;gap:var(--s-3);align-content:start}
+.menu-group ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--c-ink)}
+.menu-group li{display:flex;align-items:baseline;gap:var(--s-3);padding-block:var(--s-3);border-bottom:1px solid var(--c-mist)}
+.menu-group li span:first-child{flex:1}
+.price{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+@media (min-width:768px){.menu{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-8)}}
+@media (min-width:1280px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 6 jak k nám */
+#kontakt{border-top:1px solid var(--c-mist)}
+.visit{display:grid;gap:var(--s-7)}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours th,.hours td{padding:var(--s-3) 0;border-bottom:1px solid var(--c-mist);text-align:left;font-weight:400}
+.hours td{text-align:right;white-space:nowrap}
+.hours tr.today th,.hours tr.today td{font-weight:700}
+.hours tr.today th::after{content:" (dnes)";font-weight:400}
+.contact-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3);font-size:1.0625rem}
+.facts-small{list-style:none;margin:0;padding:var(--s-4) 0 0;display:grid;gap:var(--s-2);border-top:1px solid var(--c-mist);color:var(--c-ink-soft)}
+@media (min-width:900px){.visit{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);column-gap:var(--s-7)}}
+
+/* patička: dolní půlka loga */
+.foot{background:var(--c-ink);color:var(--c-paper);padding-block:var(--s-8)}
+.foot-grid{display:grid;gap:var(--s-5);justify-items:start}
+.foot img{width:88px;height:88px}
+.foot p{margin:0;color:var(--c-paper-soft);font-size:var(--fs-small)}
+.foot a{color:var(--c-paper)}
+@media (min-width:768px){.foot-grid{grid-template-columns:auto 1fr auto;align-items:center;column-gap:var(--s-6)}}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"CafeOrCoffeeShop",
+  "name":"KOLO café",
+  "image":"img/og.jpg",
+  "logo":"img/logo-192.png",
+  "address":{"@type":"PostalAddress","streetAddress":"Tomáše ze Štítného 1172/2","addressLocality":"Ústí nad Labem","addressCountry":"CZ"},
+  "telephone":"+420602543087",
+  "sameAs":["https://www.instagram.com/kolo_cafe/"],
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Sunday"],"opens":"13:00","closes":"21:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"13:00","closes":"22:00"}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="intro" id="intro">
+  <div class="intro-top"></div>
+  <div class="intro-bottom"></div>
+  <div class="intro-line"></div>
+  <div class="intro-logo" id="intro-logo">
+    <svg class="intro-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.9" fill="none" stroke="#FFFFFF" stroke-width="2.3" pathLength="100" transform="rotate(-90 50 50)"/></svg>
+    <img src="img/logo-720.webp" width="720" height="720" alt="">
+    <div class="intro-wheel"><img src="img/logo-720.webp" alt=""></div>
+    <video class="intro-video" data-src="img/logo-steam.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  </div>
+  <button class="intro-skip" type="button">Přeskočit úvod</button>
+</div>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="wrap top">
+  <a class="brand" href="#"><img src="img/logo-192.png" width="56" height="56" alt="KOLO café, úvod"></a>
+  <nav class="nav" aria-label="Hlavní">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="nav-list" id="menu">
+      <li><a href="#nabidka">Nabídka</a></li>
+      <li><a href="#prostory">Prostory</a></li>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="obsah">
+  <section aria-labelledby="hero-title">
+    <div class="wrap hero-copy">
+      <p class="where">Kavárna a&nbsp;bistro, Ústí nad Labem, Střekov</p>
+      <h1 id="hero-title">Kafe s&nbsp;výhledem na Větruši.</h1>
+      <div class="hero-side">
+        <p class="lead">Jsme u&nbsp;cyklostezky na Střekově. V&nbsp;létě okénko v&nbsp;kontejneru a&nbsp;paluba pod stromy, celý rok útulný sál, koncerty a&nbsp;večery s&nbsp;přáteli.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Tom%C3%A1%C5%A1e+ze+%C5%A0t%C3%ADtn%C3%A9ho+1172%2F2%2C+%C3%9Ast%C3%AD+nad+Labem" rel="noopener">
+            Jak k&nbsp;nám
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            <span class="sr">(otevře mapu)</span>
+          </a>
+          <a class="btn btn-ghost" href="#program">Co se u&nbsp;nás chystá</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="horizon">
+      <figure class="photo">
+        <img src="img/hero-1024.webp"
+             srcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1600.webp 1600w"
+             sizes="(min-width: 1320px) 1240px, 100vw"
+             width="1600" height="1200" fetchpriority="high" decoding="async"
+             alt="Modrý kontejner KOLO café pod stromem. Za otevřeným okénkem stojí obsluha, před ním dřevěná paluba s bílými barovými stolky.">
+      </figure>
+    </div>
+
+    <div class="base">
+      <dl class="wrap facts">
+        <div class="fact">
+          <dt>Kde nás najdete</dt>
+          <dd>Tomáše ze Štítného 1172/2, Ústí nad Labem</dd>
+        </div>
+        <div class="fact">
+          <dt id="today-label">Dnes</dt>
+          <dd class="status" id="status" data-open="false" aria-live="polite">
+            <svg class="wheel" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/>
+              <g class="spokes" stroke="currentColor" stroke-width="1.5">
+                <path d="M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7 8.7 31.3"/>
+              </g>
+              <circle cx="20" cy="20" r="3" fill="currentColor"/>
+            </svg>
+            <span id="status-text"><span class="tab">13:00–21:00</span></span>
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>Novinky a&nbsp;akce</dt>
+          <dd><a href="https://www.instagram.com/kolo_cafe/" rel="noopener">@kolo_cafe na Instagramu</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="prostory" aria-labelledby="view-title">
+    <div class="wrap view">
+      <div class="text">
+        <h2 id="view-title">Naproti máte Větruši.</h2>
+        <p>Sedíte na palubě nad Labskou cyklostezkou a na kopci přes řeku vidíte zámeček Větruši. Ve dne i večer, kdy se rozsvítí.</p>
+      </div>
+      <figure class="sketch">
+        <img src="img/kresba-vetruse-1200.webp" srcset="img/kresba-vetruse-700.webp 700w, img/kresba-vetruse-1200.webp 1200w" sizes="(min-width: 900px) 66vw, 100vw" width="1200" height="1077" loading="lazy" decoding="async" alt="Kresba perem: zámeček Větruše s věží na skalním ostrohu nad Ústím.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="window-title">
+    <div class="wrap window">
+      <figure class="sketch">
+        <img src="img/kresba-okenko-1200.webp" srcset="img/kresba-okenko-700.webp 700w, img/kresba-okenko-1200.webp 1200w" sizes="(min-width: 900px) 58vw, 100vw" width="1200" height="1096" loading="lazy" decoding="async" alt="Kresba perem: dřevěná paluba s velkým stromem uprostřed, vpravo kontejner s výdejním okénkem a tabulí.">
+      </figure>
+      <div class="text">
+        <h2 id="window-title">V létě okénko pod stromem.</h2>
+        <p>Kávu, limonádu, pivo a domácí ovocné nanuky vám podáme z okénka v kontejneru. Sednete si na palubu ve stínu stromu.</p>
+        <p class="note">[Od kdy do kdy je okénko v sezóně otevřené]</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="inside" aria-labelledby="inside-title">
+    <div class="wrap inside-grid">
+      <h2 id="inside-title">Když se ochladí, jsme uvnitř.</h2>
+      <figure class="inside-photo">
+        <img src="img/interier-1000.webp" srcset="img/interier-600.webp 600w, img/interier-1000.webp 1000w" sizes="(min-width: 900px) 520px, 100vw" width="1000" height="1333" loading="lazy" decoding="async" alt="Interiér KOLO café: okrová stěna s kulatým zrcadlem, proutěná světla nad barem, dřevěné stoly a černé židle, na tabuli nápis Vítáme vás.">
+      </figure>
+    </div>
+    <div class="inside-copy">
+      <div class="wrap">
+        <div class="text">
+          <p>Celý rok máme otevřený sál s barem. Káva v porcelánu, teplé světlo a dost místa, i když přijdete s celou partou.</p>
+          <p class="note">[Kolik lidí se do sálu vejde a jestli jde pronajmout na soukromou akci]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark program" id="program" aria-labelledby="program-title">
+    <div class="wrap">
+      <figure class="sketch">
+        <img src="img/kresba-paluba-1200.webp" srcset="img/kresba-paluba-700.webp 700w, img/kresba-paluba-1200.webp 1200w" sizes="(min-width: 900px) 860px, 100vw" width="1200" height="1142" loading="lazy" decoding="async" alt="Kresba perem: večerní paluba se světýlky nataženými nad stoly, lidé u stolů, strom a výhled na řeku a kopce.">
+      </figure>
+      <div class="program-head">
+        <h2 id="program-title">Večery u nás.</h2>
+        <p class="note">Hrajeme koncerty, děláme tvoření pro děti i sousedské večery. Všechno nové dáváme nejdřív na Instagram.</p>
+      </div>
+      <ol class="events">
+        <li class="event">
+          <time datetime="">[Čt 10. 12.]<span>[18:00]</span></time>
+          <h3>[Název akce]</h3>
+          <p>[Jedna věta o tom, co lidi čeká.]</p>
+        </li>
+        <li class="event">
+          <time datetime="">[So 12. 12.]<span>[16:00]</span></time>
+          <h3>[Název akce]</h3>
+          <p>[Jedna věta o tom, co lidi čeká.]</p>
+        </li>
+        <li class="event">
+          <time datetime="">[Ne 13. 12.]<span>[11:00]</span></time>
+          <h3>[Název akce]</h3>
+          <p>[Jedna věta o tom, co lidi čeká.]</p>
+        </li>
+      </ol>
+      <p class="program-foot"><a class="link" href="https://www.instagram.com/kolo_cafe/" rel="noopener">Všechny akce na Instagramu @kolo_cafe</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="nabidka" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="menu-head">
+        <h2 id="menu-title">Co u nás dostanete.</h2>
+        <p class="note">Ceny doplníme podle aktuální tabule.</p>
+      </div>
+      <div class="menu">
+        <div class="menu-group">
+          <h3>Káva a teplé</h3>
+          <ul>
+            <li><span>Espresso</span><span class="price">[cena]</span></li>
+            <li><span>Cappuccino</span><span class="price">[cena]</span></li>
+            <li><span>Flat white</span><span class="price">[cena]</span></li>
+            <li><span>[Další položka]</span><span class="price">[cena]</span></li>
+          </ul>
+        </div>
+        <div class="menu-group">
+          <h3>Studené a sladké</h3>
+          <ul>
+            <li><span>Domácí limonáda</span><span class="price">[cena]</span></li>
+            <li><span>Domácí ovocný nanuk</span><span class="price">[cena]</span></li>
+            <li><span>Zákusek z vitríny</span><span class="price">[cena]</span></li>
+            <li><span>[Další položka]</span><span class="price">[cena]</span></li>
+          </ul>
+        </div>
+        <div class="menu-group">
+          <h3>Pivo a něco k tomu</h3>
+          <ul>
+            <li><span>[Pivo na čepu]</span><span class="price">[cena]</span></li>
+            <li><span>[Víno nebo drink]</span><span class="price">[cena]</span></li>
+            <li><span>[Něco malého k jídlu]</span><span class="price">[cena]</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="kontakt" aria-labelledby="visit-title">
+    <div class="wrap visit">
+      <div class="text">
+        <h2 id="visit-title">Jak k nám.</h2>
+        <p>Jsme na Střekově přímo u Labské cyklostezky. Na kole k nám dojedete až ke stolu, pěšky to je [kolik minut] od [zastávky MHD].</p>
+        <p><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Tom%C3%A1%C5%A1e+ze+%C5%A0t%C3%ADtn%C3%A9ho+1172%2F2%2C+%C3%9Ast%C3%AD+nad+Labem" rel="noopener">Navigovat k nám <span class="sr">(otevře mapu)</span></a></p>
+      </div>
+      <div>
+        <h3>Otevřeno</h3>
+        <table class="hours" id="hours">
+          <caption class="sr">Otevírací doba</caption>
+          <tbody>
+            <tr data-d="1"><th scope="row">Pondělí</th><td>13:00–21:00</td></tr>
+            <tr data-d="2"><th scope="row">Úterý</th><td>13:00–21:00</td></tr>
+            <tr data-d="3"><th scope="row">Středa</th><td>13:00–21:00</td></tr>
+            <tr data-d="4"><th scope="row">Čtvrtek</th><td>13:00–21:00</td></tr>
+            <tr data-d="5"><th scope="row">Pátek</th><td>13:00–22:00</td></tr>
+            <tr data-d="6"><th scope="row">Sobota</th><td>13:00–22:00</td></tr>
+            <tr data-d="0"><th scope="row">Neděle</th><td>13:00–21:00</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Občas máme zavřeno pro soukromou akci. Dáváme to vědět na Instagramu.</p>
+      </div>
+      <div class="text">
+        <h3>Kontakt</h3>
+        <ul class="contact-list">
+          <li>Tomáše ze Štítného 1172/2<br>400 03 Ústí nad Labem, Střekov</li>
+          <li><a class="link" href="tel:+420602543087">+420 602 543 087</a></li>
+          <li><a class="link" href="mailto:kolocafe@cepoz.cz">kolocafe@cepoz.cz</a></li>
+          <li><a class="link" href="https://www.instagram.com/kolo_cafe/" rel="noopener">Instagram</a> a <a class="link" href="https://www.facebook.com/p/KOLOcaf%C3%A9-100076717751653/" rel="noopener">Facebook</a></li>
+        </ul>
+        <ul class="facts-small">
+          <li>Pejsci jsou vítáni</li>
+          <li>Bezbariérový přístup</li>
+          <li>Platba kartou</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <img src="img/logo-192.png" width="88" height="88" alt="KOLO café" loading="lazy">
+    <p>KOLO café, kavárna u cyklostezky na Střekově.<br>[Provozovatel a IČO]</p>
+    <p><a href="#obsah">Zpět nahoru</a></p>
+  </div>
+</footer>
+
+<script>
+{
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('menu');
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('open', open);
+  });
+  menu.addEventListener('click', e => {
+    if (e.target.closest('a')) { toggle.setAttribute('aria-expanded', 'false'); menu.classList.remove('open'); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { toggle.click(); toggle.focus(); }
+  });
+
+  /* úvodní animace */
+  const root = document.documentElement;
+  const intro = document.getElementById('intro');
+  if (root.classList.contains('intro-on')) {
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      const logo = document.getElementById('intro-logo');
+      const target = document.querySelector('.brand img').getBoundingClientRect();
+      const from = logo.getBoundingClientRect();
+      const dx = (target.left + target.width/2) - (from.left + from.width/2);
+      const dy = (target.top + target.height/2) - (from.top + from.height/2);
+      logo.style.animation = 'none';
+      logo.querySelector('.intro-wheel').style.animation = 'none';
+      logo.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${target.width/from.width})`}],{duration:650,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
+      intro.classList.add('out');
+      setTimeout(() => {
+        root.classList.remove('intro-on');
+        intro.remove();
+        try { sessionStorage.setItem('kolo-intro','1'); } catch(e) {}
+      }, 680);
+    };
+    const video = intro.querySelector('.intro-video');
+    video.src = video.dataset.src;
+    const steam = setTimeout(() => {
+      const p = video.play();
+      const show = () => video.classList.add('on');
+      if (p && p.then) p.then(show).catch(() => {}); else show();
+    }, 2400);
+    const timer = setTimeout(finish, 4500);
+    const skip = () => { clearTimeout(timer); clearTimeout(steam); finish(); };
+    intro.querySelector('.intro-skip').addEventListener('click', skip);
+    ['wheel','touchstart','keydown'].forEach(t => window.addEventListener(t, skip, {once:true, passive:true}));
+    intro.querySelector('.intro-skip').focus({preventScroll:true});
+  } else {
+    intro.remove();
+  }
+
+  /* otevírací doba podle firmy.cz, 0 = neděle */
+  const HOURS = [[13,21],[13,21],[13,21],[13,21],[13,21],[13,22],[13,22]];
+  const box = document.getElementById('status');
+  const text = document.getElementById('status-text');
+  const fmt = h => String(h).padStart(2,'0') + ':00';
+  function update(){
+    let now;
+    try {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+      now = {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), m:+p.hour*60 + +p.minute};
+    } catch(e){ const d=new Date(); now={d:d.getDay(), m:d.getHours()*60+d.getMinutes()}; }
+    const [o,c] = HOURS[now.d];
+    const open = now.m >= o*60 && now.m < c*60;
+    box.dataset.open = String(open);
+    if (open) text.innerHTML = 'Otevřeno, zavíráme <span class="tab">v ' + fmt(c) + '</span>';
+    else if (now.m < o*60) text.innerHTML = 'Zavřeno, otevíráme <span class="tab">ve ' + fmt(o) + '</span>';
+    else text.innerHTML = 'Zavřeno, zítra otevíráme <span class="tab">ve ' + fmt(HOURS[(now.d+1)%7][0]) + '</span>';
+  }
+  update();
+  setInterval(update, 60000);
+  /* zvýraznit dnešní den v tabulce */
+  try {
+    const wd = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',weekday:'short'}).format(new Date());
+    const d = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(wd);
+    const row = document.querySelector('#hours tr[data-d="' + d + '"]');
+    if (row) row.classList.add('today');
+  } catch(e) {}
+}
+</script>
+</body>
+</html>
