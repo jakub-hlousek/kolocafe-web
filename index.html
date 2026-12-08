@@ -237,12 +237,11 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
 .sketch{margin:0}
 .sketch img{width:100%;height:auto}
 .dark .sketch img{filter:invert(1)}
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .sketch img{animation:ink linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
-    @keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-  }
-}
+.sketch{position:relative}
+/* kresba se kreslí tah po tahu: maska z čar kresby, které se postupně protahují jako pero */
+.sketch.pen-wait img{opacity:0}
+.sketch .pen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dark .sketch .pen{filter:invert(1)}
 
 /* 1 výhled */
 .view{display:grid;gap:var(--s-6)}
@@ -452,7 +451,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
         <p>Sedíte na palubě nad Labskou cyklostezkou a na kopci přes řeku vidíte zámeček Větruši. Ve dne i večer, kdy se rozsvítí.</p>
       </div>
       <figure class="sketch">
-        <img src="img/kresba-vetruse-1200.webp" srcset="img/kresba-vetruse-700.webp 700w, img/kresba-vetruse-1200.webp 1200w" sizes="(min-width: 900px) 66vw, 100vw" width="1200" height="1004" loading="lazy" decoding="async" alt="Kresba perem: zámeček Větruše s věží na skalním ostrohu nad Ústím.">
+        <img data-tahy="img/kresba-vetruse-tahy.json" src="img/kresba-vetruse-1200.webp" srcset="img/kresba-vetruse-700.webp 700w, img/kresba-vetruse-1200.webp 1200w" sizes="(min-width: 900px) 66vw, 100vw" width="1200" height="1004" loading="lazy" decoding="async" alt="Kresba perem: zámeček Větruše s věží na skalním ostrohu nad Ústím.">
       </figure>
     </div>
   </section>
@@ -460,7 +459,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
   <section class="band" aria-labelledby="window-title">
     <div class="wrap window">
       <figure class="sketch">
-        <img src="img/kresba-okenko-1200.webp" srcset="img/kresba-okenko-700.webp 700w, img/kresba-okenko-1200.webp 1200w" sizes="(min-width: 900px) 58vw, 100vw" width="1200" height="967" loading="lazy" decoding="async" alt="Kresba perem: dřevěná paluba s velkým stromem uprostřed, vpravo kontejner s výdejním okénkem a tabulí.">
+        <img data-tahy="img/kresba-okenko-tahy.json" src="img/kresba-okenko-1200.webp" srcset="img/kresba-okenko-700.webp 700w, img/kresba-okenko-1200.webp 1200w" sizes="(min-width: 900px) 58vw, 100vw" width="1200" height="967" loading="lazy" decoding="async" alt="Kresba perem: dřevěná paluba s velkým stromem uprostřed, vpravo kontejner s výdejním okénkem a tabulí.">
       </figure>
       <div class="text">
         <h2 id="window-title">V létě okénko pod stromem.</h2>
@@ -522,7 +521,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
       <p class="program-foot"><a class="link" href="https://www.instagram.com/kolo_cafe/" rel="noopener">Všechny akce na Instagramu @kolo_cafe</a></p>
       </div>
       <figure class="sketch">
-        <img src="img/kresba-paluba-1200.webp" srcset="img/kresba-paluba-700.webp 700w, img/kresba-paluba-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 100vw" width="1200" height="1048" loading="lazy" decoding="async" alt="Kresba perem: večerní paluba se světýlky nataženými nad stoly, lidé u stolů, strom a výhled na řeku a kopce.">
+        <img data-tahy="img/kresba-paluba-tahy.json" src="img/kresba-paluba-1200.webp" srcset="img/kresba-paluba-700.webp 700w, img/kresba-paluba-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 100vw" width="1200" height="1048" loading="lazy" decoding="async" alt="Kresba perem: večerní paluba se světýlky nataženými nad stoly, lidé u stolů, strom a výhled na řeku a kopce.">
       </figure>
     </div>
   </section>
@@ -911,6 +910,66 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
     const row = document.querySelector('#hours tr[data-d="' + d + '"]');
     if (row) row.classList.add('today');
   } catch(e) {}
+}
+
+{
+  /* kresby: kreslí se tah po tahu, jakmile se objeví */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const NS = 'http://www.w3.org/2000/svg';
+    let uid = 0;
+    const draw = async fig => {
+      const img = fig.querySelector('img[data-tahy]');
+      let data;
+      try { data = await (await fetch(img.dataset.tahy)).json(); } catch(e) { fig.classList.remove('pen-wait'); return; }
+      if (!img.complete) await new Promise(r => { img.addEventListener('load', r, {once:true}); img.addEventListener('error', r, {once:true}); });
+      const { w, h, paths } = data, id = 'pen' + (++uid);
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'pen'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('preserveAspectRatio', 'none');
+      svg.innerHTML = `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="black"/><g fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></g><rect class="rest" width="${w}" height="${h}" fill="white" opacity="0"/></mask></defs><image width="${w}" height="${h}" preserveAspectRatio="none" mask="url(#${id})"/>`;
+      svg.querySelector('image').setAttribute('href', img.currentSrc || img.src);
+      const g = svg.querySelector('g'), rest = svg.querySelector('.rest');
+      const tot = paths.reduce((a, p) => a + p[0], 0), T = 3600, K = 10;
+      let cum = 0;
+      const items = paths.map(([L, d]) => {
+        const el = document.createElementNS(NS, 'path');
+        el.setAttribute('d', d); el.setAttribute('pathLength', '1');
+        el.style.strokeDasharray = '1 1'; el.style.strokeDashoffset = '1';
+        g.appendChild(el);
+        const it = { el, t0: cum / tot * T, dur: Math.max(90, L / tot * T * K) };
+        cum += L;
+        return it;
+      });
+      fig.appendChild(svg);
+      fig.classList.remove('pen-wait');
+      img.style.opacity = '0';
+      const start = performance.now();
+      let from = 0;
+      const end = Math.max(...items.map(i => i.t0 + i.dur));
+      const frame = now => {
+        const t = now - start;
+        for (let i = from; i < items.length; i++) {
+          const it = items[i];
+          if (it.t0 > t) break;
+          const k = Math.min(1, (t - it.t0) / it.dur);
+          it.el.style.strokeDashoffset = String(1 - (1 - (1 - k) * (1 - k)));
+          if (k === 1 && i === from) from++;
+        }
+        /* nakonec se doplní jemné stínování, které pero nezachytí */
+        rest.setAttribute('opacity', String(Math.max(0, Math.min(1, (t - end * .8) / 700))));
+        if (t < end * .8 + 700) requestAnimationFrame(frame);
+        else { img.style.opacity = ''; svg.remove(); }
+      };
+      requestAnimationFrame(frame);
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { io.unobserve(e.target); draw(e.target); }
+    }), { threshold: .25 });
+    document.querySelectorAll('img[data-tahy]').forEach(img => {
+      const fig = img.closest('.sketch');
+      fig.classList.add('pen-wait');
+      io.observe(fig);
+    });
+  }
 }
 </script>
 </body>
