@@ -681,17 +681,27 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
   }
   function ready(o){ return performance.now() - o.born > (o.replay ? 0 : 1900); }
   function scrub(d){
-    const o = I; if (!o || !ready(o)) return;
+    const o = I; if (!o || o.locked) return;
+    /* scroll dolů ještě během úvodní sekvence: zapamatovat a odjet, jakmile se logo ukáže */
+    if (!ready(o)) { if (d > 0 && !o.queued) { o.queued = true; setTimeout(() => { if (I === o && !o.locked) commit(1); }, Math.max(0, 1900 - (performance.now() - o.born))); } return; }
     if (!o.gesture) { o.gesture = true; o.from = o.p; }
     cancelAnimationFrame(o.tween);
     drive(o);
     o.p = clamp(o.p + d);
     render(o);
+    /* jakmile je pohyb jasný, dojede to samo a zbytek gesta (setrvačnost trackpadu) už nic nezmění */
+    if (o.from < .5 && o.p > .2) commit(1);
+    else if (o.from >= .5 && o.p < .8) commit(0);
+  }
+  function commit(target){
+    const o = I; if (!o) return;
+    o.gesture = false; o.locked = true;
+    go(target);
   }
   function release(){
     const o = I; if (!o || !o.gesture) return;
     o.gesture = false;
-    go(o.p > (o.from < .5 ? .22 : .78) ? 1 : 0);
+    go(o.p > (o.from < .5 ? .2 : .8) ? 1 : 0);
   }
   function go(target){
     const o = I; if (!o) return;
@@ -703,8 +713,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
       o.p = p0 + (target - p0) * k;
       render(o);
       if (k < 1) o.tween = requestAnimationFrame(step);
-      else if (target === 1) destroy(o);
-      else hold(o);
+      else { o.locked = false; if (target === 1) destroy(o); else hold(o); }
     };
     o.tween = requestAnimationFrame(step);
   }
@@ -776,12 +785,16 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
     else topSince = 0;
   }, {passive:true});
   const atTop = () => topSince && performance.now() - topSince > 450;
-  let idle = 0;
+  let idle = 0, lastWheel = 0, gestureAtTop = false;
   window.addEventListener('wheel', e => {
     if (calm.matches) return;
+    const now = performance.now();
+    /* nové gesto = pauza mezi událostmi; doběh setrvačnosti z dřívějšího scrollu nahoru úvod nespustí */
+    if (now - lastWheel > 220) gestureAtTop = !!atTop();
+    lastWheel = now;
     const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
     if (!I) {
-      if (dy >= 0 || going || !atTop()) return;
+      if (dy >= 0 || going || !gestureAtTop || window.scrollY > 0) return;
       I = create(true); I.p = 1; render(I);
     }
     if (e.cancelable) e.preventDefault();
