@@ -215,7 +215,13 @@ html.intro-on .intro.drive{background:transparent}
 @keyframes spin{from{transform:rotate(-360deg)}}
 
 /* společné pro sekce */
-.band{padding-block:clamp(64px,10vw,144px)}
+.band{padding-block:clamp(40px,9vw,128px)}
+/* dvě světlé sekce za sebou: místo dvojité mezery jedna tenká linka, jako horizont v logu */
+.band:not(.dark) + .band:not(.dark){padding-top:0}
+.band:not(.dark) + .inside .inside-grid{padding-top:0}
+.inside + .band.dark{padding-top:0}
+.inside + .band.dark::before{content:"";display:block;width:min(var(--max),100% - 2 * var(--gutter));margin:0 auto clamp(40px,9vw,128px);border-top:1px solid var(--c-line-dark)}
+.band:not(.dark) + .band:not(.dark)::before,.band:not(.dark) + .inside::before{content:"";display:block;width:min(var(--max),100% - 2 * var(--gutter));margin:0 auto clamp(40px,9vw,128px);border-top:1px solid var(--c-mist)}
 .dark{background:var(--c-ink);color:var(--c-paper)}
 .dark :focus-visible{outline-color:var(--c-paper)}
 h2{margin:0;font:700 clamp(1.75rem,1.2rem + 2.4vw,3rem)/1.1 var(--f-display);letter-spacing:-.02em;text-wrap:balance}
@@ -261,7 +267,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
 .inside-grid{display:grid;gap:var(--s-6);padding-top:clamp(64px,10vw,144px)}
 .inside-photo{position:relative;z-index:1;margin:0 0 calc(-1 * var(--ov));aspect-ratio:3/4;overflow:hidden;background:var(--c-mist);max-width:520px}
 .inside-photo img{width:100%;height:100%;object-fit:cover}
-.inside-copy{background:var(--c-ink);color:var(--c-paper);padding-block:calc(var(--ov) + var(--s-6)) clamp(64px,8vw,112px)}
+.inside-copy{background:var(--c-ink);color:var(--c-paper);padding-block:calc(var(--ov) + var(--s-6)) clamp(40px,8vw,112px)}
 .inside-copy .text p{color:var(--c-paper)}
 .inside-copy .link{color:var(--c-paper)}
 .inside-text{display:grid;gap:var(--s-5);align-content:center}
