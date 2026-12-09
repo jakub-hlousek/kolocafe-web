@@ -374,13 +374,10 @@ html.mo .menu-group ul.in::before,html.mo .events.in::before{transform:none}
   }
 }
 
-/* pás s nabídkou v černé části úvodu: posouvá se jen se scrollem, sám od sebe stojí */
-.ticker{overflow:hidden;border-top:1px solid var(--c-line-dark);padding-block:var(--s-5);white-space:nowrap}
-.ticker-track{display:inline-flex;gap:var(--s-6);align-items:center;font:700 clamp(1.5rem,1rem + 2.6vw,3rem)/1 var(--f-display);letter-spacing:-.02em;will-change:transform}
-.ticker-track .set{display:inline-flex;gap:var(--s-6);padding-right:var(--s-6)}
-.ticker-track span{display:inline-flex;align-items:center;gap:var(--s-6)}
-.ticker-track span::after{content:"";width:.42em;height:.42em;border:3px solid currentColor;border-radius:50%;flex:none}
-@media (prefers-reduced-motion:reduce){.ticker{display:none}}
+/* cyklostezka: v černém pásu pod úvodem se po lince horizontu odvaluje kolo, jak člověk scrolluje */
+.ride{display:none}
+html.mo .ride{display:block;position:relative;height:44px;margin-bottom:var(--s-7);border-bottom:2px solid var(--c-off)}
+.ride-wheel{position:absolute;left:0;bottom:0;width:44px;height:44px;color:var(--c-paper);will-change:transform}
 
 /* plovoucí pilulka: horizont pod ní ukazuje, kolik stránky zbývá */
 .mini::after{content:"";position:absolute;left:22px;right:22px;bottom:-7px;height:2px;border-radius:2px;background:var(--c-ink);transform:scaleX(var(--p,0));transform-origin:0 50%;opacity:.9}
@@ -512,7 +509,7 @@ html.mo .menu-group ul.in::before,html.mo .events.in::before{transform:none}
           <dd><a href="https://www.instagram.com/kolo_cafe/" rel="noopener">@kolo_cafe na Instagramu</a></dd>
         </div>
       </dl>
-      <div class="ticker" aria-hidden="true"><div class="ticker-track"><div class="set"><span>Výborná káva</span><span>Poctivé zákusky</span><span>Pravé ovocné nanuky</span><span>Pivo a limonáda</span><span>Letní koncerty</span><span>Sušenky</span></div><div class="set"><span>Výborná káva</span><span>Poctivé zákusky</span><span>Pravé ovocné nanuky</span><span>Pivo a limonáda</span><span>Letní koncerty</span><span>Sušenky</span></div><div class="set"><span>Výborná káva</span><span>Poctivé zákusky</span><span>Pravé ovocné nanuky</span><span>Pivo a limonáda</span><span>Letní koncerty</span><span>Sušenky</span></div></div></div>
+      <div class="wrap ride" aria-hidden="true"><svg class="ride-wheel" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="currentColor" stroke-width="1.5"><path d="M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7 8.7 31.3"/></g><circle cx="20" cy="20" r="3" fill="currentColor"/></svg></div>
     </div>
   </section>
 
@@ -1096,22 +1093,22 @@ html.mo .menu-group ul.in::before,html.mo .events.in::before{transform:none}
     }), {rootMargin:'0px 0px -12% 0px'});
     els.forEach(el => io.observe(el));
 
-    /* pás s nabídkou: jede se scrollem, směrem podle toho, kam člověk scrolluje */
-    const track = document.querySelector('.ticker-track');
+    /* kolo na lince: poloha podle toho, kde pás je na obrazovce, otočení odpovídá ujeté dráze */
+    const ride = document.querySelector('.ride'), wheel = ride.querySelector('.ride-wheel');
     const mini = document.getElementById('mini');
-    let x = 0, lastY = window.scrollY, w = 0, raf = 0;
-    const measure = () => { w = track.firstElementChild.getBoundingClientRect().width; };
+    let raf = 0;
     const tick = () => {
       raf = 0;
-      const y = window.scrollY, d = y - lastY; lastY = y;
-      if (w) { x = (x - d * .6) % w; if (x > 0) x -= w; track.style.transform = `translateX(${x}px)`; }
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      mini.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+      const r = ride.getBoundingClientRect(), vh = window.innerHeight;
+      const k = Math.min(1, Math.max(0, (vh - r.top) / (vh * .9)));
+      const x = k * (r.width - 44);
+      wheel.style.transform = `translateX(${x}px) rotate(${x / 18.7 * 57.3}deg)`;
+      const max = document.documentElement.scrollHeight - vh;
+      mini.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
     };
     window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, {passive:true});
-    window.addEventListener('resize', measure);
-    document.fonts && document.fonts.ready.then(measure);
-    measure(); tick();
+    window.addEventListener('resize', tick);
+    tick();
   }
 }
 </script>
