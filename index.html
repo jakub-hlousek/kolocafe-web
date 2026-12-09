@@ -377,6 +377,7 @@ html.mo .menu-group ul.in::before,html.mo .events.in::before{transform:none}
 /* cyklostezka: v černém pásu pod úvodem jdou po lince horizontu lidi, co k nám chodí. Hýbou se jen se scrollem */
 .ride{display:none}
 html.mo .ride{display:block;position:relative;height:clamp(60px,7vw,84px);margin-bottom:var(--s-7);border-bottom:2px solid var(--c-off);overflow:hidden}
+.walker .wave{transform-box:view-box;transform-origin:26px 30px}
 .walker{position:absolute;left:0;bottom:0;height:100%;width:auto;color:var(--c-paper);will-change:transform}
 
 /* plovoucí pilulka: horizont pod ní ukazuje, kolik stránky zbývá */
@@ -520,6 +521,7 @@ html.mo .ride{display:block;position:relative;height:clamp(60px,7vw,84px);margin
         <svg class="walker" data-w="112" data-from=".08" data-to="1" viewBox="0 0 112 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <line class="leg" data-hx="26" data-hy="56" data-s="1" x1="26" y1="56" x2="26" y2="99"/><line class="leg" data-hx="26" data-hy="56" data-s="-1" x1="26" y1="56" x2="26" y2="99"/>
           <circle cx="26" cy="13" r="7"/><path d="M18 8h16M26 21v35M26 30l14 20"/>
+          <path class="wave" d="M26 30l-6 20"/>
           <path stroke-width="1.6" d="M40 50q24 22 58 30"/>
           <path d="M72 82h24M96 82l3-5M72 82q-6-8-4-13"/><circle cx="102" cy="73" r="5"/><path d="M106 74l5 2M99 69l-3 5"/>
           <line class="leg" data-hx="93" data-hy="82" data-s="1" data-a="30" x1="93" y1="82" x2="93" y2="99"/><line class="leg" data-hx="93" data-hy="82" data-s="-1" data-a="30" x1="93" y1="82" x2="93" y2="99"/>
@@ -1155,6 +1157,16 @@ html.mo .ride{display:block;position:relative;height:clamp(60px,7vw,84px);margin
         o.spins.forEach(g => g.setAttribute('transform', `rotate(${(o.u / +g.dataset.r * 57.3 % 360).toFixed(1)} ${g.dataset.cx} ${g.dataset.cy})`));
         if (o.near) { const t = o.u / 17 * .55; o.near.setAttribute('d', leg(t)); o.far.setAttribute('d', leg(t + Math.PI)); }
       });
+      /* pán zamává cyklistovi, když ho cyklista dojíždí zezadu */
+      const man = walkers[1], bike = walkers[2], rel = Math.sign(bike.x + bike.w * sc - (man.x - 20 * sc));
+      if (man.rel < 0 && rel > 0 && man.x > 0 && man.x < r.width - man.w * sc && !man.waving) {
+        man.waving = true;
+        man.el.querySelector('.wave').animate([
+          {transform:'rotate(0deg)'}, {transform:'rotate(105deg)', offset:.2}, {transform:'rotate(135deg)', offset:.35},
+          {transform:'rotate(105deg)', offset:.5}, {transform:'rotate(135deg)', offset:.65}, {transform:'rotate(105deg)', offset:.8}, {transform:'rotate(0deg)'}
+        ], {duration:1400, easing:'ease-in-out'}).onfinish = () => { man.waving = false; };
+      }
+      if (rel) man.rel = rel;
       if (moving) raf = requestAnimationFrame(frame);
     };
     const tick = () => {
