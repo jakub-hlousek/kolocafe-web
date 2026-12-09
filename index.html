@@ -69,6 +69,7 @@ html{overscroll-behavior-y:none}
 body{margin:0;background:var(--c-paper);color:var(--c-ink);font:400 var(--fs-body)/1.55 var(--f-text);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
+a,button{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
 .wrap{width:min(100% - 2*var(--gutter),var(--max));margin-inline:auto}
 .skip{position:absolute;left:var(--s-4);top:-100px;background:var(--c-ink);color:var(--c-paper);padding:var(--s-3) var(--s-4);border-radius:var(--r-pill);z-index:10}
@@ -85,7 +86,7 @@ a{color:inherit}
 .nav-list{display:none;list-style:none;margin:0;padding:0}
 .nav-list.open{display:grid;position:absolute;left:0;right:0;top:88px;background:var(--c-paper);border-block:1px solid var(--c-ink);padding:var(--s-2) var(--gutter) var(--s-4);z-index:5}
 .nav-list a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:600;font-size:1.0625rem;border-bottom:1px solid var(--c-mist)}
-.nav-list a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (hover:hover){.nav-list a:hover{text-decoration:underline;text-underline-offset:4px}}
 @media (min-width:900px){
   .nav-toggle{display:none}
   .nav-list{display:flex;gap:var(--s-1)}
@@ -99,7 +100,7 @@ a{color:inherit}
 .mini{transition:transform 250ms cubic-bezier(.2,0,0,1),background var(--t-fast) ease-out}
 .mini.on-dark{background:var(--c-paper);box-shadow:0 0 0 1px var(--c-ink)}
 .mini.on-dark .mini-list a{color:var(--c-ink)}
-.mini.on-dark .mini-list a:hover{background:var(--c-mist)}
+@media (hover:hover){.mini.on-dark .mini-list a:hover{background:var(--c-mist)}}
 .mini.on-dark .mini-list a[aria-current=true],.mini.on-dark .mini-toggle{background:var(--c-ink);color:var(--c-paper)}
 .mini.on-dark :focus-visible{outline-color:var(--c-ink)}
 @media (max-width:559px){.mini.on-dark .mini-list{background:var(--c-paper);box-shadow:0 0 0 1px var(--c-ink)}}
@@ -108,13 +109,14 @@ html.intro-on .mini{display:none}
 .mini-logo img{width:36px;height:36px}
 .mini-list{display:flex;list-style:none;margin:0;padding:0;gap:2px}
 .mini-list a{display:flex;align-items:center;min-height:40px;padding:0 var(--s-3);border-radius:var(--r-pill);color:var(--c-paper);text-decoration:none;font-weight:600;font-size:var(--fs-small);transition:background var(--t-fast) ease-out,color var(--t-fast) ease-out}
-.mini-list a:hover{background:#2B2B2B}
+@media (hover:hover){.mini-list a:hover{background:#2B2B2B}}
 .mini-list a[aria-current=true]{background:var(--c-paper);color:var(--c-ink)}
 .mini :focus-visible{outline-color:var(--c-paper)}
 .mini-toggle{display:none;min-height:40px;padding:0 var(--s-4);border:0;border-radius:var(--r-pill);background:var(--c-paper);color:var(--c-ink);font:600 var(--fs-small)/1 var(--f-text);cursor:pointer}
 @media (max-width:559px){
   .mini{left:auto;right:12px;transform:translateY(-160%)}
   .mini.show{transform:none}
+  .mini.show.tuck{transform:translateY(-160%)}
   .mini-toggle{display:block}
   .mini-list{display:none;position:absolute;right:0;top:calc(100% + 8px);flex-direction:column;min-width:200px;padding:6px;background:var(--c-ink);border-radius:20px}
   .mini-list.open{display:flex}
@@ -131,9 +133,9 @@ h1{margin:0;font:700 var(--fs-display)/1.08 var(--f-display);letter-spacing:-.02
 .actions{display:flex;flex-wrap:wrap;gap:var(--s-3)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:52px;padding:0 var(--s-5);border-radius:var(--r-pill);border:2px solid var(--c-ink);font:600 1.0625rem/1 var(--f-text);text-decoration:none;transition:background var(--t-fast) ease-out,color var(--t-fast) ease-out}
 .btn-primary{background:var(--c-ink);color:var(--c-paper)}
-.btn-primary:hover{background:var(--c-paper);color:var(--c-ink)}
+@media (hover:hover){.btn-primary:hover{background:var(--c-paper);color:var(--c-ink)}}
 .btn-ghost{background:transparent;color:var(--c-ink)}
-.btn-ghost:hover{background:var(--c-ink);color:var(--c-paper)}
+@media (hover:hover){.btn-ghost:hover{background:var(--c-ink);color:var(--c-paper)}}
 .btn svg{width:20px;height:20px;flex:none}
 @media (max-width:479px){.btn{flex:1 1 100%}}
 @media (min-width:900px){
@@ -163,7 +165,7 @@ h1{margin:0;font:700 var(--fs-display)/1.08 var(--f-display);letter-spacing:-.02
 .fact dt{font-size:var(--fs-small);font-weight:600;color:var(--c-paper-soft)}
 .fact dd{margin:0;font-size:1.0625rem;font-weight:600}
 .fact a{text-underline-offset:4px}
-.fact a:hover{text-decoration-thickness:2px}
+@media (hover:hover){.fact a:hover{text-decoration-thickness:2px}}
 .tab{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (min-width:768px){
   .facts{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s-6)}
@@ -203,7 +205,7 @@ html.intro-on .intro{display:block;position:fixed;inset:0;z-index:50;background:
 .intro-wheel img{position:absolute;max-width:none;width:422.65%;height:422.65%;left:-280.81%;top:-100.3%}
 .intro-skip{position:absolute;left:50%;bottom:var(--s-6);transform:translateX(-50%);display:inline-flex;align-items:center;gap:var(--s-2);min-height:48px;padding:0 var(--s-5);border-radius:var(--r-pill);border:2px solid var(--c-paper);background:var(--c-ink);color:var(--c-paper);font:600 1rem/1 var(--f-text);white-space:nowrap;cursor:pointer;animation:show 500ms ease-out 2600ms both}
 .intro-skip svg{width:18px;height:18px;animation:nudge 1600ms ease-in-out 3200ms infinite}
-.intro-skip:hover{background:var(--c-paper);color:var(--c-ink)}
+@media (hover:hover){.intro-skip:hover{background:var(--c-paper);color:var(--c-ink)}}
 @keyframes nudge{50%{transform:translateY(4px)}}
 /* odjezd a návrat řídí scroll: JS nastavuje polohu opony a loga podle toho, kolik člověk odscrolloval */
 html.intro-on .intro.drive{background:transparent}
@@ -233,7 +235,7 @@ h3{margin:0;font:700 1.25rem/1.25 var(--f-display)}
 .note{font-size:var(--fs-small);color:var(--c-ink-soft)}
 .dark .note{color:var(--c-paper-soft)}
 .link{font-weight:600;text-underline-offset:4px}
-.link:hover{text-decoration-thickness:2px}
+@media (hover:hover){.link:hover{text-decoration-thickness:2px}}
 /* samostatné odkazy mají dost velkou plochu na klepnutí (WCAG 2.5.8) */
 li > .link,li > a,dd > a,.program-foot .link,.foot p > a{display:inline-block;padding-block:4px}
 
@@ -386,7 +388,7 @@ html.mo .menu-group ul.in::before,html.mo .events.in::before{transform:none}
 
 /* cyklostezka: v černém pásu pod úvodem jdou po lince horizontu lidi, co k nám chodí. Hýbou se jen se scrollem */
 .ride{display:none}
-html.mo .ride{display:block;position:relative;height:clamp(60px,7vw,84px);margin-bottom:var(--s-7);border-bottom:2px solid var(--c-off);overflow:hidden}
+html.mo .ride{display:block;position:relative;height:clamp(46px,3vw + 36px,84px);margin-bottom:var(--s-7);border-bottom:2px solid var(--c-off);overflow:hidden}
 .walker .wave{transform-box:view-box;transform-origin:26px 30px}
 .walker{position:absolute;left:0;bottom:0;height:100%;width:auto;color:var(--c-paper);will-change:transform}
 
@@ -398,7 +400,7 @@ html.mo .ride{display:block;position:relative;height:clamp(60px,7vw,84px);margin
 
 /* na najetí reaguje jen to, na co jde kliknout */
 .btn svg{transition:transform 200ms cubic-bezier(.2,.7,0,1)}
-.btn:hover svg{transform:translate(2px,-2px)}
+@media (hover:hover){.btn:hover svg{transform:translate(2px,-2px)}}
 /* odpočet do zavírací doby */
 .left{display:block;font-weight:400;font-size:var(--fs-small);color:var(--c-paper-soft)}
 .left.soon{color:var(--c-paper);font-weight:600}
@@ -961,6 +963,18 @@ html.mo .ride{display:block;position:relative;height:clamp(60px,7vw,84px);margin
   const miniList = document.getElementById('mini-list');
   const miniToggle = mini.querySelector('.mini-toggle');
   const heroEnd = () => document.querySelector('.base').getBoundingClientRect().bottom + window.scrollY;
+  /* na telefonu se pilulka při čtení dolů schová, aby nezakrývala nadpisy, a při scrollu nahoru se vrátí */
+  let lastMiniY = window.scrollY;
+  const phone = matchMedia('(max-width: 559px)');
+  const tuckMini = () => {
+    const y = window.scrollY, d = y - lastMiniY;
+    if (Math.abs(d) < 6) return;
+    lastMiniY = y;
+    const tuck = phone.matches && d > 0 && !miniList.classList.contains('open');
+    mini.classList.toggle('tuck', tuck);
+  };
+  window.addEventListener('scroll', tuckMini, {passive:true});
+  mini.addEventListener('focusin', () => mini.classList.remove('tuck'));
   const onScrollMini = () => {
     const show = window.scrollY > heroEnd() - 80;
     mini.classList.toggle('show', show);
