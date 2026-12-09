@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="img/logo-180.png">
 <link rel="preload" href="fonts/comfortaa-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero-1024.webp" imagesrcset="img/hero-640.webp 640w, img/hero-1024.webp 1024w, img/hero-1600.webp 1600w" imagesizes="(min-width: 1320px) 1240px, 100vw">
-<script>try{if("scrollRestoration"in history)history.scrollRestoration="manual";if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");if(location.hash)history.replaceState(null,"",location.pathname+location.search)}}catch(e){}</script>
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("pen");if("scrollRestoration"in history)history.scrollRestoration="manual";if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");if(location.hash)history.replaceState(null,"",location.pathname+location.search)}}catch(e){}</script>
 <style>
 /*
 VOICE   majitel, který stojí za okénkem: krátce, věcně, přátelsky
@@ -243,7 +243,7 @@ li > .link,li > a,dd > a,.program-foot .link,.foot p > a{display:inline-block;pa
 .dark .sketch img{filter:invert(1)}
 .sketch{position:relative}
 /* kresba se kreslí tah po tahu: maska z čar kresby, které se postupně protahují jako pero */
-.sketch.pen-wait img{opacity:0}
+html.pen .sketch img[data-tahy]:not(.drawn){opacity:0}
 .sketch .pen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dark .sketch .pen{filter:invert(1)}
 
@@ -929,10 +929,11 @@ li > .link,li > a,dd > a,.program-foot .link,.foot p > a{display:inline-block;pa
     const draw = async fig => {
       const img = fig.querySelector('img[data-tahy]');
       let data;
-      try { data = await (await fetch(img.dataset.tahy)).json(); } catch(e) { fig.classList.remove('pen-wait'); return; }
+      const done = () => img.classList.add('drawn');
+      try { data = await (await fetch(img.dataset.tahy)).json(); } catch(e) { done(); return; }
       if (!img.complete) await new Promise(r => { img.addEventListener('load', r, {once:true}); img.addEventListener('error', r, {once:true}); });
       const w = +data.w, h = +data.h, paths = data.paths, id = 'pen' + (++uid);
-      if (!(w > 0 && h > 0) || !Array.isArray(paths)) { fig.classList.remove('pen-wait'); return; }
+      if (!(w > 0 && h > 0) || !Array.isArray(paths)) { done(); return; }
       const svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('class', 'pen'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('preserveAspectRatio', 'none');
       svg.innerHTML = `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="black"/><g fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></g><rect class="rest" width="${w}" height="${h}" fill="white" opacity="0"/></mask></defs><image width="${w}" height="${h}" preserveAspectRatio="none" mask="url(#${id})"/>`;
@@ -949,9 +950,15 @@ li > .link,li > a,dd > a,.program-foot .link,.foot p > a{display:inline-block;pa
         cum += L;
         return it;
       });
+      /* svg ukázat až po načtení obrázku v masce a vykreslení prázdné masky: žádné bliknutí celé kresby */
+      svg.style.visibility = 'hidden';
+      const pic = svg.querySelector('image');
+      const loaded = new Promise(r => { pic.addEventListener('load', r, {once:true}); pic.addEventListener('error', r, {once:true}); setTimeout(r, 3000); });
       fig.appendChild(svg);
-      fig.classList.remove('pen-wait');
-      img.style.opacity = '0';
+      try { await img.decode(); } catch(e) {}
+      await loaded;
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      svg.style.visibility = '';
       const start = performance.now();
       let from = 0;
       const end = Math.max(...items.map(i => i.t0 + i.dur));
@@ -967,7 +974,7 @@ li > .link,li > a,dd > a,.program-foot .link,.foot p > a{display:inline-block;pa
         /* nakonec se doplní jemné stínování, které pero nezachytí */
         rest.setAttribute('opacity', String(Math.max(0, Math.min(1, (t - end * .8) / 700))));
         if (t < end * .8 + 700) requestAnimationFrame(frame);
-        else { img.style.opacity = ''; svg.remove(); }
+        else { done(); requestAnimationFrame(() => svg.remove()); }
       };
       requestAnimationFrame(frame);
     };
@@ -975,9 +982,7 @@ li > .link,li > a,dd > a,.program-foot .link,.foot p > a{display:inline-block;pa
       if (e.isIntersecting) { io.unobserve(e.target); draw(e.target); }
     }), { threshold: .25 });
     document.querySelectorAll('img[data-tahy]').forEach(img => {
-      const fig = img.closest('.sketch');
-      fig.classList.add('pen-wait');
-      io.observe(fig);
+      io.observe(img.closest('.sketch'));
     });
   }
 }
