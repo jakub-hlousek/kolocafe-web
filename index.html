@@ -333,7 +333,8 @@ html.pen .sketch img[data-tahy]:not(.drawn){opacity:0}
 .mug-l{transform-box:view-box;transform-origin:51px 82px}
 .mug-r{transform-box:view-box;transform-origin:97px 82px}
 .rays{transform-box:view-box;transform-origin:138px 24px}
-.burst circle{fill:currentColor}
+.burst circle{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:center}
+.foam{transform-box:fill-box;transform-origin:50% 100%}
 .menu li[hidden]{display:none}
 .season[data-s] ~ .menu .menu-group li em{display:none}
 .snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
@@ -657,7 +658,7 @@ html.mo .ride{display:block;position:relative;height:clamp(46px,3vw + 36px,84px)
         </div>
         <div class="season-art" aria-hidden="true">
           <svg class="art art-leto" viewBox="0 0 170 90"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <g class="sun"><circle cx="138" cy="24" r="11" pathLength="1"/><g class="rays"><path d="M138 6v-4M138 42v4M120 24h-4M156 24h4M125.3 11.3l-2.8-2.8M150.7 36.7l2.8 2.8M150.7 11.3l2.8-2.8M125.3 36.7l-2.8 2.8"/></g></g>
+            <g class="sun" transform="translate(12 -3)"><circle cx="138" cy="24" r="11" pathLength="1"/><g class="rays"><path d="M138 6v-4M138 42v4M120 24h-4M156 24h4M125.3 11.3l-2.8-2.8M150.7 36.7l2.8 2.8M150.7 11.3l2.8-2.8M125.3 36.7l-2.8 2.8"/></g></g>
             <g class="mug mug-l"><path pathLength="1" d="M40 44h22v34q0 4-4 4H44q-4 0-4-4zM40 50h-6q-4 0-4 4v12q0 4 4 4h6M45 52v24M51 52v24M57 52v24"/><path class="foam" pathLength="1" d="M38 44q0-6 6-6 2-4 7-3 4-3 8 0 6 0 5 6"/></g>
             <g class="mug mug-r"><path pathLength="1" d="M108 44H86v34q0 4 4 4h14q4 0 4-4zM108 50h6q4 0 4 4v12q0 4-4 4h-6M91 52v24M97 52v24M103 52v24"/><path class="foam" pathLength="1" d="M110 44q0-6-6-6-2-4-7-3-4-3-8 0-6 0-5 6"/></g>
             <g class="burst"></g>
@@ -1299,17 +1300,28 @@ html.mo .ride{display:block;position:relative;height:clamp(46px,3vw + 36px,84px)
     A(rays, [{transform:'rotate(0)'},{transform:'rotate(45deg)'}], {duration:2400, delay:1150, easing:'ease-in-out'});
     const l = svg.querySelector('.mug-l'), r = svg.querySelector('.mug-r');
     const clink = {duration:1300, delay:300, easing:'cubic-bezier(.5,0,.3,1)', fill:'backwards'};
-    A(l, [{transform:'translateX(-26px)'},{transform:'translateX(-26px)', offset:.15},{transform:'translateX(2px) rotate(14deg)', offset:.55},{transform:'translateX(-1px) rotate(4deg)', offset:.72},{transform:'none'}], clink);
-    A(r, [{transform:'translateX(26px)'},{transform:'translateX(26px)', offset:.15},{transform:'translateX(-2px) rotate(-14deg)', offset:.55},{transform:'translateX(1px) rotate(-4deg)', offset:.72},{transform:'none'}], clink);
-    /* pěna odletí z místa, kde se půllitry ťuknou */
+    A(l, [{transform:'translateX(-18px)'},{transform:'translateX(-18px)', offset:.15},{transform:'translateX(2px) rotate(14deg)', offset:.55},{transform:'translateX(-1px) rotate(4deg)', offset:.72},{transform:'none'}], clink);
+    A(r, [{transform:'translateX(18px)'},{transform:'translateX(18px)', offset:.15},{transform:'translateX(-2px) rotate(-14deg)', offset:.55},{transform:'translateX(1px) rotate(-4deg)', offset:.72},{transform:'none'}], clink);
+    /* šplouchnutí pěny: až v okamžiku ťuknutí kapky vyletí nad okraje půllitrů a dopadnou dolů */
     const g = svg.querySelector('.burst'); g.innerHTML = '';
-    for (let i = 0; i < 14; i++) {
-      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      c.setAttribute('cx', 74); c.setAttribute('cy', 36); c.setAttribute('r', (1 + (i % 3) * .7).toFixed(1));
+    const NS = 'http://www.w3.org/2000/svg';
+    for (let i = 0; i < 16; i++) {
+      const c = document.createElementNS(NS, 'circle');
+      const side = i % 2 ? 1 : -1, x0 = 74 + side * (2 + (i * 3) % 7), y0 = 38;
+      c.setAttribute('cx', x0); c.setAttribute('cy', y0); c.setAttribute('r', (1.1 + (i % 4) * .55).toFixed(2));
+      c.style.opacity = 0;
       g.appendChild(c);
-      const a = -Math.PI/2 + (i / 13 - .5) * 2.6, d = 16 + (i * 7) % 18;
-      A(c, [{transform:'translate(0,0)', opacity:1},{transform:`translate(${(Math.cos(a)*d).toFixed(1)}px,${(Math.sin(a)*d + 10).toFixed(1)}px)`, opacity:0}], {duration:700 + (i % 4) * 90, delay:1000, easing:'cubic-bezier(.1,.6,.3,1)', fill:'both'});
+      const dx = side * (6 + (i * 11) % 22), up = 10 + (i * 7) % 16, fall = 14 + (i * 5) % 18;
+      const a = A(c, [
+        {transform:'translate(0,0) scale(.4)', opacity:0},
+        {transform:'translate(0,0) scale(.6)', opacity:1, offset:.06},
+        {transform:`translate(${(dx * .55).toFixed(1)}px,${-up}px) scale(1)`, opacity:1, offset:.42, easing:'cubic-bezier(.4,0,1,1)'},
+        {transform:`translate(${dx}px,${fall}px) scale(.7)`, opacity:0}
+      ], {duration:650 + (i % 5) * 70, delay:990 + (i % 3) * 25, easing:'cubic-bezier(.2,.7,.4,1)'});
+      a.onfinish = () => c.remove();
     }
+    /* pěna na půllitrech při ťuknutí trochu poskočí */
+    svg.querySelectorAll('.foam').forEach(f => A(f, [{transform:'none'},{transform:'translateY(-2.5px) scaleY(1.25)', offset:.4},{transform:'none'}], {duration:420, delay:990, easing:'ease-out'}));
   }
 
   function winter(){
