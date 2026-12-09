@@ -336,6 +336,72 @@ html.pen .sketch img[data-tahy]:not(.drawn){opacity:0}
 .foot a{color:var(--c-paper)}
 @media (min-width:768px){.foot-grid{grid-template-columns:auto 1fr auto;align-items:center;column-gap:var(--s-6)}}
 
+/* ===== pohyb: web ožívá se scrollem =====
+   Všechno níže platí jen bez prefers-reduced-motion (třída mo ji nastaví v hlavičce).
+   Bez JS i se sníženým pohybem je obsah vidět hned a nehýbe se. */
+
+/* nadpis v úvodu: slova vyjedou zpod linky, jakmile odjede logo */
+.w{display:inline-block;overflow:clip;overflow-clip-margin:.12em;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.w>span{display:inline-block}
+html.mo .hero-copy .w>span{transform:translateY(105%);transition:transform 700ms cubic-bezier(.2,.7,0,1) calc(var(--i) * 70ms)}
+html.mo .hero-copy :is(.where,.lead,.actions){opacity:0;transform:translateY(12px);transition:opacity 500ms ease-out,transform 600ms cubic-bezier(.2,.7,0,1)}
+html.mo .hero-copy .where{transition-delay:0ms}
+html.mo .hero-copy .lead{transition-delay:350ms}
+html.mo .hero-copy .actions{transition-delay:480ms}
+html.mo.hero-in .hero-copy .w>span{transform:none}
+html.mo.hero-in .hero-copy :is(.where,.lead,.actions){opacity:1;transform:none}
+
+/* obsah sekcí: přijíždí, jak na něj člověk dojede; položky v seznamech jedna po druhé */
+html.mo .rv{opacity:0;transform:translateY(18px);transition:opacity 600ms ease-out calc(var(--i,0) * 70ms),transform 700ms cubic-bezier(.2,.7,0,1) calc(var(--i,0) * 70ms)}
+html.mo .rv.in{opacity:1;transform:none}
+
+/* linky v nabídce a programu se natáhnou zleva jako horizont v logu */
+html.mo .menu-group ul,html.mo .events{border-top-color:transparent;position:relative}
+html.mo .menu-group ul::before,html.mo .events::before{content:"";position:absolute;left:0;right:0;top:-2px;border-top:2px solid var(--c-ink);transform:scaleX(0);transform-origin:0 50%;transition:transform 900ms cubic-bezier(.6,0,.2,1)}
+html.mo .events::before{top:-1px;border-top:1px solid var(--c-line-dark)}
+html.mo .menu-group ul.in::before,html.mo .events.in::before{transform:none}
+
+/* fotka v úvodu: při scrollu se jemně přiblíží, jako když přijíždíte k okénku */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .photo img{animation:approach linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes approach{from{transform:scale(1.14) translateY(-3%)}to{transform:scale(1) translateY(3%)}}
+    /* fotka uvnitř vystoupí z horizontu: odkrývá se odspodu */
+    .inside-photo{animation:rise linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+    @keyframes rise{from{clip-path:inset(35% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+    .inside-photo img{animation:drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes drift{from{transform:scale(1.12) translateY(-4%)}to{transform:scale(1.12) translateY(4%)}}
+  }
+}
+
+/* pás s nabídkou v černé části úvodu: posouvá se jen se scrollem, sám od sebe stojí */
+.ticker{overflow:hidden;border-top:1px solid var(--c-line-dark);padding-block:var(--s-5);white-space:nowrap}
+.ticker-track{display:inline-flex;gap:var(--s-6);align-items:center;font:700 clamp(1.5rem,1rem + 2.6vw,3rem)/1 var(--f-display);letter-spacing:-.02em;will-change:transform}
+.ticker-track .set{display:inline-flex;gap:var(--s-6);padding-right:var(--s-6)}
+.ticker-track span{display:inline-flex;align-items:center;gap:var(--s-6)}
+.ticker-track span::after{content:"";width:.42em;height:.42em;border:3px solid currentColor;border-radius:50%;flex:none}
+@media (prefers-reduced-motion:reduce){.ticker{display:none}}
+
+/* plovoucí pilulka: horizont pod ní ukazuje, kolik stránky zbývá */
+.mini::after{content:"";position:absolute;left:22px;right:22px;bottom:-7px;height:2px;border-radius:2px;background:var(--c-ink);transform:scaleX(var(--p,0));transform-origin:0 50%;opacity:.9}
+.mini.on-dark::after{background:var(--c-paper)}
+.mini-logo img{transform:rotate(calc(var(--p,0) * 360deg))}
+@media (max-width:559px){.mini::after{left:14px;right:14px}}
+
+/* šipky v tlačítkách a odkazy reagují na najetí */
+.btn svg{transition:transform 200ms cubic-bezier(.2,.7,0,1)}
+.btn:hover svg{transform:translate(2px,-2px)}
+@media (hover:hover){
+  .event{transition:padding-left 250ms cubic-bezier(.2,.7,0,1),background 250ms ease-out}
+  .event:hover{padding-left:var(--s-4);background:#2B2B2B}
+  .menu-group li{transition:padding 250ms cubic-bezier(.2,.7,0,1),background 200ms ease-out}
+  .menu-group li:hover{background:var(--c-mist);padding-inline:var(--s-3)}
+  .inside-list li{transition:padding-left 250ms cubic-bezier(.2,.7,0,1)}
+  .inside-list li:hover{padding-left:var(--s-3)}
+}
+/* odpočet do zavírací doby */
+.left{display:block;font-weight:400;font-size:var(--fs-small);color:var(--c-paper-soft)}
+.left.soon{color:var(--c-paper);font-weight:600}
 </style>
 <script type="application/ld+json">
 {
@@ -446,6 +512,7 @@ html.pen .sketch img[data-tahy]:not(.drawn){opacity:0}
           <dd><a href="https://www.instagram.com/kolo_cafe/" rel="noopener">@kolo_cafe na Instagramu</a></dd>
         </div>
       </dl>
+      <div class="ticker" aria-hidden="true"><div class="ticker-track"><div class="set"><span>Výborná káva</span><span>Poctivé zákusky</span><span>Pravé ovocné nanuky</span><span>Pivo a limonáda</span><span>Letní koncerty</span><span>Sušenky</span></div><div class="set"><span>Výborná káva</span><span>Poctivé zákusky</span><span>Pravé ovocné nanuky</span><span>Pivo a limonáda</span><span>Letní koncerty</span><span>Sušenky</span></div><div class="set"><span>Výborná káva</span><span>Poctivé zákusky</span><span>Pravé ovocné nanuky</span><span>Pivo a limonáda</span><span>Letní koncerty</span><span>Sušenky</span></div></div></div>
     </div>
   </section>
 
@@ -906,8 +973,9 @@ html.pen .sketch img[data-tahy]:not(.drawn){opacity:0}
     const [o,c] = HOURS[now.d];
     const open = now.m >= o*60 && now.m < c*60;
     box.dataset.open = String(open);
-    if (open) text.innerHTML = 'Otevřeno, zavíráme <span class="tab">v ' + fmt(c) + '</span>';
-    else if (now.m < o*60) text.innerHTML = 'Zavřeno, otevíráme <span class="tab">ve ' + fmt(o) + '</span>';
+    const dur = m => ((m >= 60 ? Math.floor(m/60) + ' h ' : '') + (m % 60 ? m % 60 + ' min' : '')).trim();
+    if (open) { const l = c*60 - now.m; text.innerHTML = 'Otevřeno, zavíráme <span class="tab">v ' + fmt(c) + '</span><span class="left' + (l <= 60 ? ' soon' : '') + '">' + (l <= 60 ? 'Poslední hodina, ještě ' : 'Ještě ') + '<span class="tab">' + dur(l) + '</span></span>'; }
+    else if (now.m < o*60) text.innerHTML = 'Zavřeno, otevíráme <span class="tab">ve ' + fmt(o) + '</span><span class="left">Za <span class="tab">' + dur(o*60 - now.m) + '</span></span>';
     else text.innerHTML = 'Zavřeno, zítra otevíráme <span class="tab">ve ' + fmt(HOURS[(now.d+1)%7][0]) + '</span>';
   }
   update();
@@ -984,6 +1052,66 @@ html.pen .sketch img[data-tahy]:not(.drawn){opacity:0}
     document.querySelectorAll('img[data-tahy]').forEach(img => {
       io.observe(img.closest('.sketch'));
     });
+  }
+}
+</script>
+<script>
+{
+  /* pohyb sekcí: jen když člověk nechce snížený pohyb */
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* nadpis v úvodu rozdělit na slova (nezlomitelné mezery drží slova spolu) */
+  const h1 = document.getElementById('hero-title');
+  let i = 0;
+  h1.innerHTML = h1.innerHTML.split(/ (?![^<]*>)/).map(w => `<span class="w"><span style="--i:${i++}">${w}</span></span>`).join(' ');
+
+  if (!calm && 'IntersectionObserver' in window) {
+    root.classList.add('mo');
+    /* úvodní text se objeví, až odjede logo; při novém přehrání úvodu se schová a vyjede znovu */
+    const sync = () => root.classList.toggle('hero-in', !root.classList.contains('intro-on'));
+    new MutationObserver(sync).observe(root, {attributes:true, attributeFilter:['class']});
+    requestAnimationFrame(() => requestAnimationFrame(sync));
+
+    /* co se má při scrollu objevit; skupiny dostanou pořadí, ať jdou postupně */
+    const groups = [
+      '.facts .fact', '.view .text > *', '.window .text > *', '.inside-text > *', '.inside-list li',
+      '.inside-copy .text > *', '.program-head > *', '.event', '.program-foot', '.menu-head > *',
+      '.menu-group', '.menu-group li', '.visit > *', '.hours tr', '.contact-list li'
+    ];
+    const els = new Set();
+    groups.forEach(sel => {
+      const parents = new Map();
+      document.querySelectorAll(sel).forEach(el => {
+        const p = el.parentElement, n = parents.get(p) || 0;
+        parents.set(p, n + 1);
+        el.style.setProperty('--i', Math.min(n, 8));
+        el.classList.add('rv');
+        els.add(el);
+      });
+    });
+    document.querySelectorAll('.menu-group ul,.events').forEach(el => { el.classList.add('rv-line'); els.add(el); });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), {rootMargin:'0px 0px -12% 0px'});
+    els.forEach(el => io.observe(el));
+
+    /* pás s nabídkou: jede se scrollem, směrem podle toho, kam člověk scrolluje */
+    const track = document.querySelector('.ticker-track');
+    const mini = document.getElementById('mini');
+    let x = 0, lastY = window.scrollY, w = 0, raf = 0;
+    const measure = () => { w = track.firstElementChild.getBoundingClientRect().width; };
+    const tick = () => {
+      raf = 0;
+      const y = window.scrollY, d = y - lastY; lastY = y;
+      if (w) { x = (x - d * .6) % w; if (x > 0) x -= w; track.style.transform = `translateX(${x}px)`; }
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      mini.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+    };
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, {passive:true});
+    window.addEventListener('resize', measure);
+    document.fonts && document.fonts.ready.then(measure);
+    measure(); tick();
   }
 }
 </script>
