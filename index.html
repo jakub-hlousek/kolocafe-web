@@ -374,10 +374,10 @@ html.mo .menu-group ul.in::before,html.mo .events.in::before{transform:none}
   }
 }
 
-/* cyklostezka: v černém pásu pod úvodem se po lince horizontu odvaluje kolo, jak člověk scrolluje */
+/* cyklostezka: v černém pásu pod úvodem jdou po lince horizontu lidi, co k nám chodí. Hýbou se jen se scrollem */
 .ride{display:none}
-html.mo .ride{display:block;position:relative;height:44px;margin-bottom:var(--s-7);border-bottom:2px solid var(--c-off)}
-.ride-wheel{position:absolute;left:0;bottom:0;width:44px;height:44px;color:var(--c-paper);will-change:transform}
+html.mo .ride{display:block;position:relative;height:clamp(60px,7vw,84px);margin-bottom:var(--s-7);border-bottom:2px solid var(--c-off);overflow:hidden}
+.walker{position:absolute;left:0;bottom:0;height:100%;width:auto;color:var(--c-paper);will-change:transform}
 
 /* plovoucí pilulka: horizont pod ní ukazuje, kolik stránky zbývá */
 .mini::after{content:"";position:absolute;left:22px;right:22px;bottom:-7px;height:2px;border-radius:2px;background:var(--c-ink);transform:scaleX(var(--p,0));transform-origin:0 50%;opacity:.9}
@@ -509,7 +509,31 @@ html.mo .ride{display:block;position:relative;height:44px;margin-bottom:var(--s-
           <dd><a href="https://www.instagram.com/kolo_cafe/" rel="noopener">@kolo_cafe na Instagramu</a></dd>
         </div>
       </dl>
-      <div class="wrap ride" aria-hidden="true"><svg class="ride-wheel" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="currentColor" stroke-width="1.5"><path d="M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7 8.7 31.3"/></g><circle cx="20" cy="20" r="3" fill="currentColor"/></svg></div>
+      <div class="wrap ride" aria-hidden="true">
+        <svg class="walker" data-w="110" data-from=".06" data-to=".5" viewBox="0 0 110 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line class="leg" data-hx="30" data-hy="56" data-s="1" x1="30" y1="56" x2="30" y2="99"/><line class="leg" data-hx="30" data-hy="56" data-s="-1" x1="30" y1="56" x2="30" y2="99"/>
+          <circle cx="30" cy="13" r="7"/><path d="M30 21v14M30 30 52 42M30 34 21 64h18z"/>
+          <path d="M52 42 62 56M60 56h38q0 24-18 24h-8q-12 0-12-24zM98 56q0-20-18-18v18M72 80l-4 10M88 80l4 10"/>
+          <g class="spin" data-cx="68" data-cy="91" data-r="8"><circle cx="68" cy="91" r="8"/><path d="M68 83v16"/></g>
+          <g class="spin" data-cx="92" data-cy="91" data-r="8"><circle cx="92" cy="91" r="8"/><path d="M92 83v16"/></g>
+        </g></svg>
+        <svg class="walker" data-w="112" data-from=".34" data-to=".86" viewBox="0 0 112 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line class="leg" data-hx="26" data-hy="56" data-s="1" x1="26" y1="56" x2="26" y2="99"/><line class="leg" data-hx="26" data-hy="56" data-s="-1" x1="26" y1="56" x2="26" y2="99"/>
+          <circle cx="26" cy="13" r="7"/><path d="M18 8h16M26 21v35M26 30l14 20"/>
+          <path stroke-width="1.6" d="M40 50q24 22 58 30"/>
+          <path d="M72 82h24M96 82l3-5M72 82q-6-8-4-13"/><circle cx="102" cy="73" r="5"/><path d="M106 74l5 2M99 69l-3 5"/>
+          <line class="leg" data-hx="93" data-hy="82" data-s="1" data-a="30" x1="93" y1="82" x2="93" y2="99"/><line class="leg" data-hx="93" data-hy="82" data-s="-1" data-a="30" x1="93" y1="82" x2="93" y2="99"/>
+          <line class="leg" data-hx="75" data-hy="82" data-s="-1" data-a="30" x1="75" y1="82" x2="75" y2="99"/><line class="leg" data-hx="75" data-hy="82" data-s="1" data-a="30" x1="75" y1="82" x2="75" y2="99"/>
+        </g></svg>
+        <svg class="walker bike" data-w="120" data-from="-.25" data-to="1.05" viewBox="0 0 120 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path class="far" opacity=".45" d=""/>
+          <g class="spin" data-cx="25" data-cy="82" data-r="17"><circle cx="25" cy="82" r="17"/><path stroke-width="1.2" d="M25 65v34M8 82h34"/></g>
+          <g class="spin" data-cx="95" data-cy="82" data-r="17"><circle cx="95" cy="82" r="17"/><path stroke-width="1.2" d="M95 65v34M78 82h34"/></g>
+          <path d="M25 82h30L48 50 25 82M48 50h34L55 82M82 46l13 36M82 46l1-8h7"/>
+          <circle cx="76" cy="16" r="7"/><path d="M48 46 70 26l18 12"/>
+          <path class="near" d=""/>
+        </g></svg>
+      </div>
     </div>
   </section>
 
@@ -1093,17 +1117,34 @@ html.mo .ride{display:block;position:relative;height:44px;margin-bottom:var(--s-
     }), {rootMargin:'0px 0px -12% 0px'});
     els.forEach(el => io.observe(el));
 
-    /* kolo na lince: poloha podle toho, kde pás je na obrazovce, otočení odpovídá ujeté dráze */
-    const ride = document.querySelector('.ride'), wheel = ride.querySelector('.ride-wheel');
+    /* lidi na lince: poloha podle toho, kde pás je na obrazovce; nohy, kola a pedály podle ujeté dráhy */
+    const ride = document.querySelector('.ride');
     const mini = document.getElementById('mini');
+    const walkers = [...ride.querySelectorAll('.walker')].map(el => ({ el, w:+el.dataset.w, a:+el.dataset.from, b:+el.dataset.to,
+      legs:[...el.querySelectorAll('.leg')], spins:[...el.querySelectorAll('.spin')], near:el.querySelector('.near'), far:el.querySelector('.far') }));
+    const leg = t => {
+      /* noha cyklisty: z boku od sedla k pedálu, koleno vždy dopředu */
+      const px = 55 + 8*Math.cos(t), py = 82 + 8*Math.sin(t), hx = 48, hy = 46, L = 23;
+      const dx = px - hx, dy = py - hy, d = Math.min(Math.hypot(dx, dy), 2*L - .01), m = Math.acos(d/(2*L)), a = Math.atan2(dy, dx);
+      const k1 = [hx + L*Math.cos(a - m), hy + L*Math.sin(a - m)], k2 = [hx + L*Math.cos(a + m), hy + L*Math.sin(a + m)];
+      const k = k1[0] > k2[0] ? k1 : k2;
+      return `M${hx} ${hy}L${k[0].toFixed(1)} ${k[1].toFixed(1)}L${px.toFixed(1)} ${py.toFixed(1)}M${(px-4).toFixed(1)} ${py.toFixed(1)}h8`;
+    };
     let raf = 0;
     const tick = () => {
       raf = 0;
       const r = ride.getBoundingClientRect(), vh = window.innerHeight;
       const k = Math.min(1, Math.max(0, (vh - r.top) / (vh * .9)));
-      const x = k * (r.width - 44);
-      wheel.style.transform = `translateX(${x}px) rotate(${x / 18.7 * 57.3}deg)`;
-      const max = document.documentElement.scrollHeight - vh;
+      const sc = r.height / 100;
+      walkers.forEach(o => {
+        const x = (o.a + (o.b - o.a) * k) * (r.width - o.w * sc);
+        o.el.style.transform = `translateX(${x.toFixed(1)}px)`;
+        const u = (x + 1000) / sc;
+        o.legs.forEach(l => { const amp = +(l.dataset.a || 22); l.setAttribute('transform', `rotate(${(Math.sin(u / 9) * amp * +l.dataset.s).toFixed(1)} ${l.dataset.hx} ${l.dataset.hy})`); });
+        o.spins.forEach(g => g.setAttribute('transform', `rotate(${(u / +g.dataset.r * 57.3 % 360).toFixed(1)} ${g.dataset.cx} ${g.dataset.cy})`));
+        if (o.near) { const t = u / 17 * .55; o.near.setAttribute('d', leg(t)); o.far.setAttribute('d', leg(t + Math.PI)); }
+      });
+    const max = document.documentElement.scrollHeight - vh;
       mini.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
     };
     window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, {passive:true});
