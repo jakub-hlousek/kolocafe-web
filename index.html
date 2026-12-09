@@ -386,17 +386,9 @@ html.mo .ride{display:block;position:relative;height:clamp(60px,7vw,84px);margin
 .mini-logo img{transform:rotate(calc(var(--p,0) * 360deg))}
 @media (max-width:559px){.mini::after{left:14px;right:14px}}
 
-/* šipky v tlačítkách a odkazy reagují na najetí */
+/* na najetí reaguje jen to, na co jde kliknout */
 .btn svg{transition:transform 200ms cubic-bezier(.2,.7,0,1)}
 .btn:hover svg{transform:translate(2px,-2px)}
-@media (hover:hover){
-  .event{transition:padding-left 250ms cubic-bezier(.2,.7,0,1),background 250ms ease-out}
-  .event:hover{padding-left:var(--s-4);background:#2B2B2B}
-  .menu-group li{transition:padding 250ms cubic-bezier(.2,.7,0,1),background 200ms ease-out}
-  .menu-group li:hover{background:var(--c-mist);padding-inline:var(--s-3)}
-  .inside-list li{transition:padding-left 250ms cubic-bezier(.2,.7,0,1)}
-  .inside-list li:hover{padding-left:var(--s-3)}
-}
 /* odpočet do zavírací doby */
 .left{display:block;font-weight:400;font-size:var(--fs-small);color:var(--c-paper-soft)}
 .left.soon{color:var(--c-paper);font-weight:600}
