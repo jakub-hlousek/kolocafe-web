@@ -312,6 +312,8 @@ html.pen .sketch img[data-tahy]:not(.drawn){opacity:0}
 .menu-group ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--c-ink)}
 .menu-group li{display:flex;align-items:baseline;gap:var(--s-3);padding-block:var(--s-3);border-bottom:1px solid var(--c-mist)}
 .menu-group li span:first-child{flex:1}
+.menu-group li small{display:block;font-size:var(--fs-small);color:var(--c-ink-soft);margin-top:2px;line-height:1.4}
+.menu-group li em{font-style:normal;font-size:var(--fs-small);font-weight:600;color:var(--c-ink-soft);white-space:nowrap}
 .price{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 @media (min-width:768px){.menu{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-8)}}
 @media (min-width:1280px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -617,33 +619,37 @@ html.mo .ride{display:block;position:relative;height:clamp(60px,7vw,84px);margin
     <div class="wrap">
       <div class="menu-head">
         <h2 id="menu-title">Co u nás dostanete.</h2>
-        <p class="note">Ceny doplníme podle aktuální tabule.</p>
+        <p class="note">Nabídka se mění podle sezóny a podle toho, co zrovna upečeme. Novinky dáváme na Instagram. [Ceny podle aktuální tabule]</p>
       </div>
       <div class="menu">
         <div class="menu-group">
           <h3>Káva a teplé</h3>
           <ul>
-            <li><span>Espresso</span><span class="price">[cena]</span></li>
-            <li><span>Cappuccino</span><span class="price">[cena]</span></li>
-            <li><span>Flat white</span><span class="price">[cena]</span></li>
-            <li><span>[Další položka]</span><span class="price">[cena]</span></li>
+            <li><span>Káva v porcelánu<small>[Jaké kávy děláme a odkud je zrnko]</small></span><span class="price">[cena]</span></li>
+            <li><span>Horká čokoláda se šlehačkou</span><span class="price">[cena]</span></li>
+            <li><span>Svařák <em>v zimě</em><small>s naším domácím perníkovým sirupem</small></span><span class="price">[cena]</span></li>
+            <li><span>[Čaj a další teplé]</span><span class="price">[cena]</span></li>
           </ul>
         </div>
         <div class="menu-group">
-          <h3>Studené a sladké</h3>
+          <h3>Sladké</h3>
           <ul>
-            <li><span>Limonáda</span><span class="price">[cena]</span></li>
-            <li><span>Pravý ovocný nanuk</span><span class="price">[cena]</span></li>
-            <li><span>Poctivý zákusek</span><span class="price">[cena]</span></li>
+            <li><span>Pravé ovocné nanuky <em>v létě</em></span><span class="price">[cena]</span></li>
+            <li><span>Višňový koláč</span><span class="price">[cena]</span></li>
+            <li><span>Medovník</span><span class="price">[cena]</span></li>
+            <li><span>Dezerty ve skleničce<small>Raffaello, mrkváček, mecháček nebo malina s pistácií, podle toho, co zrovna máme</small></span><span class="price">[cena]</span></li>
+            <li><span>Makronky</span><span class="price">[cena]</span></li>
             <li><span>Sušenky</span><span class="price">[cena]</span></li>
           </ul>
         </div>
         <div class="menu-group">
           <h3>Pivo a něco k tomu</h3>
           <ul>
-            <li><span>Pivo</span><span class="price">[cena]</span></li>
+            <li><span>Bakalář z čepu</span><span class="price">[cena]</span></li>
+            <li><span>Bakalář medová 14°</span><span class="price">[cena]</span></li>
+            <li><span>Pivní rohlíčky<small>pečené z piva Bakalář, teplé, s bylinkovým nebo chilli máslem</small></span><span class="price">[cena]</span></li>
+            <li><span>Limonáda</span><span class="price">[cena]</span></li>
             <li><span>Chuťovky k pivu</span><span class="price">[cena]</span></li>
-            <li><span>[Další položka]</span><span class="price">[cena]</span></li>
           </ul>
         </div>
       </div>
