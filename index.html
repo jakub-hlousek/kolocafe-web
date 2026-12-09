@@ -312,9 +312,11 @@ html.pen .sketch img[data-tahy]:not(.drawn){opacity:0}
 .menu-group ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--c-ink)}
 .menu-group li{display:flex;align-items:baseline;gap:var(--s-3);padding-block:var(--s-3);border-bottom:1px solid var(--c-mist)}
 .menu-group li span:first-child{flex:1}
+.menu-group li small{display:block;font-size:var(--fs-small);color:var(--c-ink-soft);margin-top:2px;line-height:1.4}
+.menu-group li em{font-style:normal;font-size:var(--fs-small);font-weight:600;color:var(--c-ink-soft);white-space:nowrap}
 .price{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 @media (min-width:768px){.menu{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-8)}}
-@media (min-width:1280px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1280px){.menu{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--s-7)}}
 
 /* 6 jak k nám */
 #kontakt{border-top:1px solid var(--c-mist)}
@@ -336,6 +338,62 @@ html.pen .sketch img[data-tahy]:not(.drawn){opacity:0}
 .foot a{color:var(--c-paper)}
 @media (min-width:768px){.foot-grid{grid-template-columns:auto 1fr auto;align-items:center;column-gap:var(--s-6)}}
 
+/* ===== pohyb: web ožívá se scrollem =====
+   Všechno níže platí jen bez prefers-reduced-motion (třída mo ji nastaví v hlavičce).
+   Bez JS i se sníženým pohybem je obsah vidět hned a nehýbe se. */
+
+/* nadpis v úvodu: slova vyjedou zpod linky, jakmile odjede logo */
+.w{display:inline-block;overflow:clip;overflow-clip-margin:.12em;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.w>span{display:inline-block}
+html.mo .hero-copy .w>span{transform:translateY(105%);transition:transform 700ms cubic-bezier(.2,.7,0,1) calc(var(--i) * 70ms)}
+html.mo .hero-copy :is(.where,.lead,.actions){opacity:0;transform:translateY(12px);transition:opacity 500ms ease-out,transform 600ms cubic-bezier(.2,.7,0,1)}
+html.mo .hero-copy .where{transition-delay:0ms}
+html.mo .hero-copy .lead{transition-delay:350ms}
+html.mo .hero-copy .actions{transition-delay:480ms}
+html.mo.hero-in .hero-copy .w>span{transform:none}
+html.mo.hero-in .hero-copy :is(.where,.lead,.actions){opacity:1;transform:none}
+
+/* obsah sekcí: přijíždí, jak na něj člověk dojede; položky v seznamech jedna po druhé */
+html.mo .rv{opacity:0;transform:translateY(18px);transition:opacity 600ms ease-out calc(var(--i,0) * 70ms),transform 700ms cubic-bezier(.2,.7,0,1) calc(var(--i,0) * 70ms)}
+html.mo .rv.in{opacity:1;transform:none}
+
+/* linky v nabídce a programu se natáhnou zleva jako horizont v logu */
+html.mo .menu-group ul,html.mo .events{border-top-color:transparent;position:relative}
+html.mo .menu-group ul::before,html.mo .events::before{content:"";position:absolute;left:0;right:0;top:-2px;border-top:2px solid var(--c-ink);transform:scaleX(0);transform-origin:0 50%;transition:transform 900ms cubic-bezier(.6,0,.2,1)}
+html.mo .events::before{top:-1px;border-top:1px solid var(--c-line-dark)}
+html.mo .menu-group ul.in::before,html.mo .events.in::before{transform:none}
+
+/* fotka v úvodu: při scrollu se jemně přiblíží, jako když přijíždíte k okénku */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .photo img{animation:approach linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes approach{from{transform:scale(1.14) translateY(-3%)}to{transform:scale(1) translateY(3%)}}
+    /* fotka uvnitř vystoupí z horizontu: odkrývá se odspodu */
+    .inside-photo{animation:rise linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+    @keyframes rise{from{clip-path:inset(35% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+    .inside-photo img{animation:drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes drift{from{transform:scale(1.12) translateY(-4%)}to{transform:scale(1.12) translateY(4%)}}
+  }
+}
+
+/* cyklostezka: v černém pásu pod úvodem jdou po lince horizontu lidi, co k nám chodí. Hýbou se jen se scrollem */
+.ride{display:none}
+html.mo .ride{display:block;position:relative;height:clamp(60px,7vw,84px);margin-bottom:var(--s-7);border-bottom:2px solid var(--c-off);overflow:hidden}
+.walker .wave{transform-box:view-box;transform-origin:26px 30px}
+.walker{position:absolute;left:0;bottom:0;height:100%;width:auto;color:var(--c-paper);will-change:transform}
+
+/* plovoucí pilulka: horizont pod ní ukazuje, kolik stránky zbývá */
+.mini::after{content:"";position:absolute;left:22px;right:22px;bottom:-7px;height:2px;border-radius:2px;background:var(--c-ink);transform:scaleX(var(--p,0));transform-origin:0 50%;opacity:.9}
+.mini.on-dark::after{background:var(--c-paper)}
+.mini-logo img{transform:rotate(calc(var(--p,0) * 360deg))}
+@media (max-width:559px){.mini::after{left:14px;right:14px}}
+
+/* na najetí reaguje jen to, na co jde kliknout */
+.btn svg{transition:transform 200ms cubic-bezier(.2,.7,0,1)}
+.btn:hover svg{transform:translate(2px,-2px)}
+/* odpočet do zavírací doby */
+.left{display:block;font-weight:400;font-size:var(--fs-small);color:var(--c-paper-soft)}
+.left.soon{color:var(--c-paper);font-weight:600}
 </style>
 <script type="application/ld+json">
 {
@@ -446,6 +504,32 @@ html.pen .sketch img[data-tahy]:not(.drawn){opacity:0}
           <dd><a href="https://www.instagram.com/kolo_cafe/" rel="noopener">@kolo_cafe na Instagramu</a></dd>
         </div>
       </dl>
+      <div class="wrap ride" aria-hidden="true">
+        <svg class="walker" data-w="110" data-from="0" data-to=".9" viewBox="0 0 110 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line class="leg" data-hx="30" data-hy="56" data-s="1" x1="30" y1="56" x2="30" y2="99"/><line class="leg" data-hx="30" data-hy="56" data-s="-1" x1="30" y1="56" x2="30" y2="99"/>
+          <circle cx="30" cy="13" r="7"/><path d="M30 21v14M30 30 52 42M30 34 21 64h18z"/>
+          <path d="M52 42 62 56M60 56h38q0 24-18 24h-8q-12 0-12-24zM98 56q0-20-18-18v18M72 80l-4 10M88 80l4 10"/>
+          <g class="spin" data-cx="68" data-cy="91" data-r="8"><circle cx="68" cy="91" r="8"/><path d="M68 83v16"/></g>
+          <g class="spin" data-cx="92" data-cy="91" data-r="8"><circle cx="92" cy="91" r="8"/><path d="M92 83v16"/></g>
+        </g></svg>
+        <svg class="walker" data-w="112" data-from=".08" data-to="1" viewBox="0 0 112 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line class="leg" data-hx="26" data-hy="56" data-s="1" x1="26" y1="56" x2="26" y2="99"/><line class="leg" data-hx="26" data-hy="56" data-s="-1" x1="26" y1="56" x2="26" y2="99"/>
+          <circle cx="26" cy="13" r="7"/><path d="M18 8h16M26 21v35M26 30l14 20"/>
+          <path class="wave" d="M26 30l-6 20"/>
+          <path stroke-width="1.6" d="M40 50q24 22 58 30"/>
+          <path d="M72 82h24M96 82l3-5M72 82q-6-8-4-13"/><circle cx="102" cy="73" r="5"/><path d="M106 74l5 2M99 69l-3 5"/>
+          <line class="leg" data-hx="93" data-hy="82" data-s="1" data-a="30" x1="93" y1="82" x2="93" y2="99"/><line class="leg" data-hx="93" data-hy="82" data-s="-1" data-a="30" x1="93" y1="82" x2="93" y2="99"/>
+          <line class="leg" data-hx="75" data-hy="82" data-s="-1" data-a="30" x1="75" y1="82" x2="75" y2="99"/><line class="leg" data-hx="75" data-hy="82" data-s="1" data-a="30" x1="75" y1="82" x2="75" y2="99"/>
+        </g></svg>
+        <svg class="walker bike" data-w="120" data-from=".3" data-to=".85" viewBox="0 0 120 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path class="far" opacity=".45" d=""/>
+          <g class="spin" data-cx="25" data-cy="82" data-r="17"><circle cx="25" cy="82" r="17"/><path stroke-width="1.2" d="M25 65v34M8 82h34"/></g>
+          <g class="spin" data-cx="95" data-cy="82" data-r="17"><circle cx="95" cy="82" r="17"/><path stroke-width="1.2" d="M95 65v34M78 82h34"/></g>
+          <path d="M25 82h30L48 50 25 82M48 50h34L55 82M82 46l13 36M82 46l1-8h7"/>
+          <circle cx="76" cy="16" r="7"/><path d="M48 46 70 26l18 12"/>
+          <path class="near" d=""/>
+        </g></svg>
+      </div>
     </div>
   </section>
 
@@ -535,33 +619,48 @@ html.pen .sketch img[data-tahy]:not(.drawn){opacity:0}
     <div class="wrap">
       <div class="menu-head">
         <h2 id="menu-title">Co u nás dostanete.</h2>
-        <p class="note">Ceny doplníme podle aktuální tabule.</p>
+        <p class="note">Nabídka se mění podle sezóny a podle toho, co zrovna upečeme. Dezerty se střídají, novinky dáváme na Instagram. [Ceny podle aktuální tabule]</p>
       </div>
       <div class="menu">
         <div class="menu-group">
           <h3>Káva a teplé</h3>
           <ul>
-            <li><span>Espresso</span><span class="price">[cena]</span></li>
-            <li><span>Cappuccino</span><span class="price">[cena]</span></li>
-            <li><span>Flat white</span><span class="price">[cena]</span></li>
-            <li><span>[Další položka]</span><span class="price">[cena]</span></li>
+            <li><span>Káva v porcelánu<small>[Jaké kávy děláme a odkud je zrnko]</small></span><span class="price">[cena]</span></li>
+            <li><span>Ledová káva <em>v létě</em></span><span class="price">[cena]</span></li>
+            <li><span>Affogato <em>v létě</em><small>espresso, kávový nanuk a šlehačka</small></span><span class="price">[cena]</span></li>
+            <li><span>Horká čokoláda se šlehačkou</span><span class="price">[cena]</span></li>
+            <li><span>Ovocné čaje<small>třeba jahoda s vanilkou, zázvor s medem, hruška se skořicí nebo aloe vera s kiwi</small></span><span class="price">[cena]</span></li>
+            <li><span>Svařák <em>v zimě</em><small>s naším domácím perníkovým sirupem</small></span><span class="price">[cena]</span></li>
           </ul>
         </div>
         <div class="menu-group">
-          <h3>Studené a sladké</h3>
+          <h3>Sladké</h3>
           <ul>
-            <li><span>Limonáda</span><span class="price">[cena]</span></li>
-            <li><span>Pravý ovocný nanuk</span><span class="price">[cena]</span></li>
-            <li><span>Poctivý zákusek</span><span class="price">[cena]</span></li>
+            <li><span>Ovocné nanuky DO:PUSY <em>v létě</em></span><span class="price">[cena]</span></li>
+            <li><span>Zmrzlinové poháry <em>v létě</em><small>jahodový se šlehačkou nebo smetanový s Raffaello a slaným karamelem</small></span><span class="price">[cena]</span></li>
+            <li><span>Višňový koláč</span><span class="price">[cena]</span></li>
+            <li><span>Medovník</span><span class="price">[cena]</span></li>
+            <li><span>Horké maliny se zmrzlinou <em>v zimě</em></span><span class="price">[cena]</span></li>
+            <li><span>Dezerty ve skleničce<small>Raffaello, mrkváček, mecháček nebo malina s pistácií</small></span><span class="price">[cena]</span></li>
+            <li><span>Ovocné makronky</span><span class="price">[cena]</span></li>
             <li><span>Sušenky</span><span class="price">[cena]</span></li>
           </ul>
         </div>
         <div class="menu-group">
-          <h3>Pivo a něco k tomu</h3>
+          <h3>Pivo a pití</h3>
           <ul>
-            <li><span>Pivo</span><span class="price">[cena]</span></li>
+            <li><span>Bakalář z čepu</span><span class="price">[cena]</span></li>
+            <li><span>Sezónní Bakalář<small>medová 14° v zimě, letní speciál v létě</small></span><span class="price">[cena]</span></li>
+            <li><span>Domácí limonády<small>melounová, mangová, mango s marakujou nebo malinová</small></span><span class="price">[cena]</span></li>
+            <li><span>Aperol Spritz, Mojito, mangové frizzante <em>v létě</em></span><span class="price">[cena]</span></li>
+          </ul>
+        </div>
+        <div class="menu-group">
+          <h3>K pivu a k zakousnutí</h3>
+          <ul>
+            <li><span>Pivní rohlíčky<small>pečené z piva Bakalář, teplé, s bylinkovým nebo chilli máslem</small></span><span class="price">[cena]</span></li>
+            <li><span>Grilovaná cuketa s balkánem <em>v létě</em></span><span class="price">[cena]</span></li>
             <li><span>Chuťovky k pivu</span><span class="price">[cena]</span></li>
-            <li><span>[Další položka]</span><span class="price">[cena]</span></li>
           </ul>
         </div>
       </div>
@@ -906,8 +1005,9 @@ html.pen .sketch img[data-tahy]:not(.drawn){opacity:0}
     const [o,c] = HOURS[now.d];
     const open = now.m >= o*60 && now.m < c*60;
     box.dataset.open = String(open);
-    if (open) text.innerHTML = 'Otevřeno, zavíráme <span class="tab">v ' + fmt(c) + '</span>';
-    else if (now.m < o*60) text.innerHTML = 'Zavřeno, otevíráme <span class="tab">ve ' + fmt(o) + '</span>';
+    const dur = m => ((m >= 60 ? Math.floor(m/60) + ' h ' : '') + (m % 60 ? m % 60 + ' min' : '')).trim();
+    if (open) { const l = c*60 - now.m; text.innerHTML = 'Otevřeno, zavíráme <span class="tab">v ' + fmt(c) + '</span><span class="left' + (l <= 60 ? ' soon' : '') + '">' + (l <= 60 ? 'Poslední hodina, ještě ' : 'Ještě ') + '<span class="tab">' + dur(l) + '</span></span>'; }
+    else if (now.m < o*60) text.innerHTML = 'Zavřeno, otevíráme <span class="tab">ve ' + fmt(o) + '</span><span class="left">Za <span class="tab">' + dur(o*60 - now.m) + '</span></span>';
     else text.innerHTML = 'Zavřeno, zítra otevíráme <span class="tab">ve ' + fmt(HOURS[(now.d+1)%7][0]) + '</span>';
   }
   update();
@@ -984,6 +1084,108 @@ html.pen .sketch img[data-tahy]:not(.drawn){opacity:0}
     document.querySelectorAll('img[data-tahy]').forEach(img => {
       io.observe(img.closest('.sketch'));
     });
+  }
+}
+</script>
+<script>
+{
+  /* pohyb sekcí: jen když člověk nechce snížený pohyb */
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* nadpis v úvodu rozdělit na slova (nezlomitelné mezery drží slova spolu) */
+  const h1 = document.getElementById('hero-title');
+  let i = 0;
+  h1.innerHTML = h1.innerHTML.split(/ (?![^<]*>)/).map(w => `<span class="w"><span style="--i:${i++}">${w}</span></span>`).join(' ');
+
+  if (!calm && 'IntersectionObserver' in window) {
+    root.classList.add('mo');
+    /* úvodní text se objeví, až odjede logo; při novém přehrání úvodu se schová a vyjede znovu */
+    const sync = () => root.classList.toggle('hero-in', !root.classList.contains('intro-on'));
+    new MutationObserver(sync).observe(root, {attributes:true, attributeFilter:['class']});
+    requestAnimationFrame(() => requestAnimationFrame(sync));
+
+    /* co se má při scrollu objevit; skupiny dostanou pořadí, ať jdou postupně */
+    const groups = [
+      '.facts .fact', '.view .text > *', '.window .text > *', '.inside-text > *', '.inside-list li',
+      '.inside-copy .text > *', '.program-head > *', '.event', '.program-foot', '.menu-head > *',
+      '.menu-group', '.menu-group li', '.visit > *', '.hours tr', '.contact-list li'
+    ];
+    const els = new Set();
+    groups.forEach(sel => {
+      const parents = new Map();
+      document.querySelectorAll(sel).forEach(el => {
+        const p = el.parentElement, n = parents.get(p) || 0;
+        parents.set(p, n + 1);
+        el.style.setProperty('--i', Math.min(n, 8));
+        el.classList.add('rv');
+        els.add(el);
+      });
+    });
+    document.querySelectorAll('.menu-group ul,.events').forEach(el => { el.classList.add('rv-line'); els.add(el); });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), {rootMargin:'0px 0px -12% 0px'});
+    els.forEach(el => io.observe(el));
+
+    /* lidi na lince: poloha podle toho, kde pás je na obrazovce; nohy, kola a pedály podle ujeté dráhy */
+    const ride = document.querySelector('.ride');
+    const mini = document.getElementById('mini');
+    const walkers = [...ride.querySelectorAll('.walker')].map(el => ({ el, w:+el.dataset.w, a:+el.dataset.from, b:+el.dataset.to,
+      legs:[...el.querySelectorAll('.leg')], spins:[...el.querySelectorAll('.spin')], near:el.querySelector('.near'), far:el.querySelector('.far') }));
+    const leg = t => {
+      /* noha cyklisty: z boku od sedla k pedálu, koleno vždy dopředu */
+      const px = 55 + 8*Math.cos(t), py = 82 + 8*Math.sin(t), hx = 48, hy = 46, L = 23;
+      const dx = px - hx, dy = py - hy, d = Math.min(Math.hypot(dx, dy), 2*L - .01), m = Math.acos(d/(2*L)), a = Math.atan2(dy, dx);
+      const k1 = [hx + L*Math.cos(a - m), hy + L*Math.sin(a - m)], k2 = [hx + L*Math.cos(a + m), hy + L*Math.sin(a + m)];
+      const k = k1[0] > k2[0] ? k1 : k2;
+      return `M${hx} ${hy}L${k[0].toFixed(1)} ${k[1].toFixed(1)}L${px.toFixed(1)} ${py.toFixed(1)}M${(px-4).toFixed(1)} ${py.toFixed(1)}h8`;
+    };
+    /* pás je na obrazovce od k=0 (vjíždí zespodu) do k=1 (odjíždí nahoře): každý přijde zleva a odejde vpravo,
+       takže se nikdo nezasekne uprostřed. Poloha dojíždí za scrollem s doběhem a nohy se při zastavení srovnají. */
+    walkers.forEach(o => { o.x = null; o.u = 0; o.amp = 0; });
+    let raf = 0;
+    const frame = () => {
+      raf = 0;
+      const r = ride.getBoundingClientRect(), vh = window.innerHeight;
+      const k = (vh - r.top) / (vh + r.height);
+      const sc = r.height / 100;
+      let moving = false;
+      walkers.forEach(o => {
+        const w = o.w * sc, f = Math.min(1, Math.max(0, (k - o.a) / (o.b - o.a)));
+        const target = -w - 4 + f * (r.width + w + 8);
+        if (o.x === null) o.x = target;
+        const dx = (target - o.x) * .14;
+        o.x = Math.abs(target - o.x) < .3 ? target : o.x + dx;
+        o.u += dx / sc;
+        /* rozkrok roste s rychlostí a při zastavení se srovná do stoje */
+        o.amp += (Math.min(1, Math.abs(dx) / 1.5) - o.amp) * .12;
+        if (o.x !== target || o.amp > .01) moving = true;
+        o.el.style.transform = `translateX(${o.x.toFixed(1)}px)`;
+        o.legs.forEach(l => { const amp = +(l.dataset.a || 22) * o.amp; l.setAttribute('transform', `rotate(${(Math.sin(o.u / 9) * amp * +l.dataset.s).toFixed(1)} ${l.dataset.hx} ${l.dataset.hy})`); });
+        o.spins.forEach(g => g.setAttribute('transform', `rotate(${(o.u / +g.dataset.r * 57.3 % 360).toFixed(1)} ${g.dataset.cx} ${g.dataset.cy})`));
+        if (o.near) { const t = o.u / 17 * .55; o.near.setAttribute('d', leg(t)); o.far.setAttribute('d', leg(t + Math.PI)); }
+      });
+      /* pán zamává cyklistovi, když ho cyklista dojíždí zezadu */
+      const man = walkers[1], bike = walkers[2], rel = Math.sign(bike.x + bike.w * sc - (man.x - 20 * sc));
+      if (man.rel < 0 && rel > 0 && man.x > 0 && man.x < r.width - man.w * sc && !man.waving) {
+        man.waving = true;
+        man.el.querySelector('.wave').animate([
+          {transform:'rotate(0deg)'}, {transform:'rotate(105deg)', offset:.2}, {transform:'rotate(135deg)', offset:.35},
+          {transform:'rotate(105deg)', offset:.5}, {transform:'rotate(135deg)', offset:.65}, {transform:'rotate(105deg)', offset:.8}, {transform:'rotate(0deg)'}
+        ], {duration:1400, easing:'ease-in-out'}).onfinish = () => { man.waving = false; };
+      }
+      if (rel) man.rel = rel;
+      if (moving) raf = requestAnimationFrame(frame);
+    };
+    const tick = () => {
+      if (!raf) raf = requestAnimationFrame(frame);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      mini.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+    };
+    window.addEventListener('scroll', tick, {passive:true});
+    window.addEventListener('resize', tick);
+    tick();
   }
 }
 </script>
